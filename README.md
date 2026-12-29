@@ -5,30 +5,33 @@ December 29, 2026
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Exact arithmetic checks](verify.py)
 
-## The two spectral parameters
+## Quantitative pressure gain
 
-Let $M=\Gamma\backslash\mathbb H^{n+1}$ be non-elementary and convex cocompact, with $n\ge 2$ and critical exponent $0<\delta<n$. Take the nonnegative Laplacian and the unit-speed geodesic vector field $X$. Theorem 1.1 gives a common $\varepsilon_M>0$ for which each of the following regions contains only finitely many poles of the indicated operator.
+Let $M=\Gamma\backslash\mathbb H^{n+1}$ be non-elementary and convex cocompact, with $n\ge 2$ and critical exponent $0<\delta<n$. Center the ball model in the convex hull of the limit set $\Lambda$. Theorem 1.3 gives a common gain for the two resolvents on every finite cover of $M$,
+
+$$
+\varepsilon_M \ge c_n\,\frac{a^{4\delta+4}}{A^8(1+\log(A/a))}.
+$$
+
+Here $A\ge1$ bounds the normalized Patterson–Sullivan mass of a ball centered on $\Lambda$ between $A^{-1}r^\delta$ and $Ar^\delta$ for $0<r\le1$. For every sufficiently small such ball and each unit tangent direction to the smallest round sphere containing $\Lambda$, some chord from the center to a limit point in the ball has absolute projection at least $ar$ in that direction. The constant $c_n>0$ depends only on $n$. No optimality of the powers is claimed.
+
+Theorem 1.1 gives finitely many poles in each of the following regions. The exceptional sets and frequency thresholds may vary with the cover.
 
 | Operator | Region |
 | --- | --- |
 | Scattering resolvent $(\Delta-s(n-s))^{-1}$ | $\operatorname{Re}s\ge\delta-\varepsilon_M$ |
-| Scalar flow resolvent $(X+z)^{-1}$ | $\operatorname{Re}z\ge\delta-n-\varepsilon_M$ |
+| Scalar geodesic flow resolvent $(X+z)^{-1}$ | $\operatorname{Re}z\ge\delta-n-\varepsilon_M$ |
 
-In the coordinate $s=n/2-i\lambda$, $z=s-n$, all but finitely many poles of either family satisfy
+With $s=n/2-i\lambda$ and $z=s-n$, all but finitely many poles of either family satisfy $\operatorname{Im}\lambda<\delta-n/2-\varepsilon_M$. For $\delta>n/2$, improving the pressure line need not give a strip below the real frequency axis.
 
-$$
-\operatorname{Im}\lambda < \delta-\frac n2-\varepsilon_M.
-$$
+## Relation to earlier results
 
-The reference line is the topological pressure $\delta-n/2$. When $\delta>n/2$, this estimate alone need not give a strip below the real frequency axis. The theorem includes $\delta=n/2$ and limit sets contained in proper round spheres.
+Sections 1.2–1.3 explain how to recover the qualitative assertions from prior work, including the case of a proper invariant sphere with arbitrary orthogonal normal holonomy.
 
-## Guide to the proof
-
-- Sections 2–4 derive cancellation from directional spread in the smallest round sphere. The ambient dimension still determines the volume of the thickened limit set. The resulting bound depends only on boundary data shared by every finite cover.
-- Section 5 compares the pole orders at nonreal $s$ with $\operatorname{Re}s>\delta-1$ by differentiating an orbit kernel. The comparison covers velocity-dependent observables and makes no assertion about algebraic multiplicity.
-- Section 6 constructs Zariski-dense examples showing why the gain must depend on the manifold.
-
-For the Zariski-dense case, [Backus, Leng and Tao](https://doi.org/10.2140/apde.2025.18.1769) give a scattering gap and a cutoff estimate. The [Sarkar and Winter](https://doi.org/10.1112/S0010437X21007600) matrix coefficient estimate gives the corresponding scalar flow strip. Section 1 discusses the overlap and distinguishes these bounds from gaps measured below the real axis.
+- [Backus–Leng–Tao](https://doi.org/10.2140/apde.2025.18.1769) give a quantitative four-point criterion and a Zariski-dense scattering theorem. Sections 2–4 pair scales on the full ambient neighborhood and compare descendant and parent masses directly to obtain the displayed powers of $a$ and $A$.
+- [Baker–Khalil–Sahlsten](https://arxiv.org/abs/2407.16699) give a Zariski-dense gap for $\delta\le n/2$ using affine nonconcentration of the measure without a separate doubling constant. [Li–Naud–Pan](https://doi.org/10.1215/00127094-2020-0058) discuss a common essential gap on every finite cover for Zariski-dense Schottky groups in dimension three.
+- [Hadfield’s Jordan filtration](https://doi.org/10.1093/imrn/rny066) and absolute convergence imply Theorem 1.2. Section 5 gives an elementary alternative by differentiating a single scalar orbit kernel. The pole orders agree at nonreal $s$ with $\operatorname{Re}s>\delta-1$. The comparison excludes the left edge and real parameters and makes no claim about algebraic multiplicities.
+- Section 6 uses [Guillarmou–Naud](https://doi.org/10.1007/s00220-008-0706-z) on orientation-preserving examples. A nonreal subsequence inside the open width-one region transfers the obstruction to the flow. Neither family admits a positive gain uniform over all manifolds of a fixed dimension.
 
 ## Reproduction
 
@@ -45,4 +48,4 @@ The uniform geometric and operator estimates, meromorphic continuation and concl
 
 ## Citation and license
 
-Citation metadata are in [CITATION.cff](CITATION.cff). The manuscript and accompanying material are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[CITATION.cff](CITATION.cff) gives the citation metadata for release `1.0.1`. The manuscript and accompanying material are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

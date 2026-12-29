@@ -33,6 +33,7 @@
 \setlength{\emergencystretch}{1.25em}
 \setlength{\parindent}{1.3em}
 \raggedbottom
+\setlength{\skip\footins}{19pt plus 2pt minus 2pt}
 \clubpenalty=8000
 \widowpenalty=8000
 \displaywidowpenalty=8000
@@ -45,18 +46,20 @@ on convex cocompact real hyperbolic manifolds}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let \(M=\Gamma\backslash\HH^{n+1}\) be non-elementary and convex cocompact,
-with \(n\ge2\) and critical exponent \(0<\delta<n\).
-We give a common proof of the pressure gap for the Laplacian and the
-scalar geodesic flow. In the variable \(s\), their resolvents at \(s\)
-and \(s-n\) have the same nonreal poles, with the same orders, in
-\(\rpart s>\delta-1\). Both have only finitely many poles in
-\(\rpart s\ge\delta-\eps_M\) for some \(\eps_M>0\).
-We quantify the gain using regularity and directional spread measured
-within the smallest round sphere containing the limit set. This allows
-the ambient group to have arbitrary normal holonomy. The gain works for
-every finite cover of \(M\), whereas no positive gain works for all such
-manifolds in any fixed dimension.
+For a non-elementary convex cocompact real hyperbolic manifold of
+dimension \(n+1\ge3\) and critical exponent \(0<\delta<n\), we quantify
+the improvement over the pressure line. If \(A\) is an Ahlfors regularity
+constant and \(a\) measures directional spread in the smallest round
+sphere containing the limit set, one can take
+\[
+ \eps_M\ge c_n\,\frac{a^{4\delta+4}}{A^8(1+\log(A/a))}.
+\]
+The scattering resolvent at \(s\) and the scalar geodesic flow resolvent
+at \(s-n\) each have only finitely many poles in
+\(\rpart s\ge\delta-\eps_M\) on every finite cover. We obtain the bound
+by estimating cancellation on the full ambient neighborhood of the
+limit set. We also give an elementary scalar kernel proof that the
+two pole orders agree at nonreal \(s\) with \(\rpart s>\delta-1\).
 \end{abstract}
 
 \section{Introduction}
@@ -66,9 +69,11 @@ endpoints in the limit set. The number of distinguishable forward orbit
 segments of length \(T\) grows at exponential rate \(\delta\), while the
 unstable Jacobian grows at rate \(n\). The pressure of the negative half
 of the infinitesimal unstable expansion is therefore \(\delta-n/2\).
-The question here is how much cancellation one can gain over this
-count when the limit set may lie in a much smaller sphere than the
-boundary at infinity.
+How much can cancellation improve this count? We express a lower bound
+for the gain in terms of two properties of the limit set, its ball
+masses and its spread in tangent directions. The distinction between
+the ambient boundary and the smallest sphere carrying the limit set
+is important for the second property.
 
 Let \(M=\Gamma\backslash\HH^{d}\) be a non-elementary convex cocompact
 real hyperbolic manifold of curvature \(-1\). Throughout,
@@ -98,7 +103,8 @@ finitely many poles of either family in \eqref{eq:coord} satisfy
 \begin{equation}\label{eq:main}
  \ipart\lambda<\delta-\frac{d-1}{2}-\eps_M.
 \end{equation}
-The same gain works on every finite cover of \(M\).
+The same gain, bounded below in \eqref{eq:gain}, works on every finite
+cover of \(M\). The finite exceptional sets may depend on the cover.
 \end{theorem}
 
 No hypothesis on the Zariski closure, the topology of the limit set,
@@ -115,10 +121,9 @@ scattering assertion with any \(0<\eps_M<\delta-n/2\). In this last
 range the theorem leaves open in general how far one can go below
 \(\ipart\lambda=0\).
 
-\subsection{The comparison and the size of the gain}
+\subsection{Pole orders and geometric constants}
 
-We first state the comparison that transfers the scattering estimate
-to the flow. The order of a pole of a meromorphic operator is the largest
+The order of a pole of a meromorphic operator is the largest
 index of a nonzero negative Laurent coefficient, with order zero at a
 regular point.
 \begin{theorem}[Comparison of pole orders]\label{th:orders}
@@ -135,12 +140,15 @@ power in the orbit length. This accounts for the width one in
 Theorem~\ref{th:orders}. The result concerns orders of poles, without
 any identification of their algebraic multiplicities.
 
-For a quantitative statement center the ball model in the convex
-hull of the limit set \(\Lambda\). Let \(S^m\subset S^n\) be its
-smallest round sphere. Write \(A\ge1\) for a regularity constant
-in \eqref{eq:ahl} and \(a\in(0,1]\) for a directional spread constant
-in \eqref{eq:spread}. These constants exist by Sullivan's theorem and
-Lemma~\ref{lem:spread}.
+Center the ball model in the convex hull of the limit set \(\Lambda\)
+and let \(S^m\subset S^n\) be the smallest round sphere containing
+\(\Lambda\). Take \(A\ge1\) such that the normalized Patterson--Sullivan
+mass of each ball of radius \(r\le1\) centered on \(\Lambda\) lies
+between \(A^{-1}r^\delta\) and \(Ar^\delta\). Take \(0<a\le1\) such that
+for each sufficiently small ball \(B(x,r)\) centered on \(\Lambda\)
+and each unit \(e\in T_x S^m\), there is an \(x'\in\Lambda\cap B(x,r)\)
+with \(|e\cdot(x'-x)|\ge ar\).
+See \eqref{eq:ahl} and Lemma~\ref{lem:spread}.
 \begin{theorem}[Dependence on the geometry]\label{th:quant}
 One may take a gain in Theorem~\ref{th:main} satisfying
 \begin{equation}\label{eq:gain}
@@ -159,40 +167,201 @@ tangent lines at distinct points of the circle nontrivially. We use
 these tangent directions for cancellation and retain the area of the
 full two-dimensional boundary in the scattering estimate.
 
-\subsection{Relation to earlier results}
+\subsection{The quantitative estimate and its precedents}
 
-The qualitative pressure improvement has a long history. Naud
-\cite{Naud} treated surfaces by transfer operators. For higher
-dimensions see Stoyanov \cite{Sto} and, for \(0<\delta<n/2\), the zeta
-function and resolvent statements in Guillarmou--Naud \cite[Theorem 2.5 and Corollary 2.6]{GN}.
-For surfaces, Dyatlov--Jin \cite[Theorem 2]{DJ} quantified the
-improvement over pressure. Bourgain--Dyatlov \cite[Theorems 1 and 2]{BD}
-proved a gap below the real frequency axis for every convex cocompact
-hyperbolic surface, including the range \(\delta>1/2\).
+Earlier results imply Theorem~\ref{th:main} qualitatively, even on all
+finite covers (Section~\ref{sec:jordan}). We obtain \eqref{eq:gain} by
+working on the thickened limit set and give a scalar proof of Theorem~\ref{th:orders}.
+We do not claim optimal powers of \(a\) or \(A\).
 
-The closest higher-dimensional scattering result is
-Backus--Leng--Tao \cite[Theorem 1.6]{BLT}. For a Zariski-dense group
-they obtain finiteness in
-\(\ipart\lambda>\delta-n/2-\eps_0+\eta\) for every \(\eta>0\), with
-\(\eps_0>0\), as well as a cutoff resolvent bound. Taking
-\(\eta=\eps_0/2\) gives the closed half-plane of
-Theorem~\ref{th:main} with gain \(\eps_0/4\).
-On the flow side, Sarkar--Winter \cite[Theorem 1.2]{SW} already give
-the corresponding conclusion for Zariski-dense groups. Apply their
-Haar matrix coefficient estimate to functions on the oriented frame
-bundle invariant under the rotations of the normal frame. The resulting
-Liouville correlation is
+\paragraph{The four-point condition.}
+Dyatlov--Jin \cite[Theorem 2]{DJ} gave a quantitative improvement
+over pressure for surfaces. Backus--Leng--Tao
+\cite[Definition 1.2 and Theorem 1.4]{BLT} developed the
+higher-dimensional argument. Their nonorthogonality condition asks
+for a mixed four-point difference of absolute value at least
+\(c_N rt\) in each pair of balls of independently chosen radii \(r,t\).
+Their oscillatory integral theorem assumes doubling and this condition,
+without requiring that the supports span the ambient space. In their
+hyperbolic application, Zariski density supplies directional
+nonconcentration and hence the four points
+\cite[\S5.2, Proposition 5.3 and Corollary 5.4]{BLT}.
+They estimate the operator on an \(h\)-neighborhood and then pass
+to larger neighborhoods by covering. For a noncompact Zariski-dense
+quotient their Theorem 1.6 gives both a cutoff resolvent estimate and
+finiteness of poles in
+\(\ipart\lambda>\delta-n/2-\eps_0+\eta\) for each \(\eta>0\).
+Taking \(\eta=\eps_0/2\) leaves room for a closed edge with gain
+\(\eps_0/4\).
+
+In the notation of \cite[(1-5)--(1-6)]{BLT}, with \(d\) their integration
+dimension, the oscillatory integral exponent can be chosen to satisfy
 \[
- C(f,g)e^{(\delta-n)t}+O_{f,g}(e^{(\delta-n-\eta)t})
+ \begin{aligned}
+ L&=10^{14}d^3 c_N^{-3}\max\{1,\|\partial^2_{xy}\Phi\|_{C^1}^3\},\\
+ \eps_0^{-1}&\le 6\cdot10^9 c_N^{-2}d^2
+ (C_D(X)C_D(Y))^{4\lceil\log_2(20L^{5/3})\rceil}L^{2/3}\log L .
+ \end{aligned}
 \]
-for some \(\eta>0\) independent of the tests. Its Laplace transform
-has at most the leading pole in \(\rpart z>\delta-n-\eta\), and product
-tests detect every pole. Hadfield \cite[Theorem 1]{Had} gives a more
-general correspondence involving generalized resonant states and
-tensor Laplacians on oriented manifolds. Our comparison uses scalar
-kernels in a restricted half-plane.
+On a normalized patch with bounded derivatives, insert
+\(c_N\asymp_n a^2\) and the small-scale doubling bound
+\(C_D\le2^\delta A^2\) for the regular measure in \eqref{eq:ahl}.
+The resulting power of \(A\) grows with \(\log(1/a)\).
+This comparison concerns the displayed guarantee alone.
+Backus--Leng--Tao point out after (1-6) that using regularity directly
+should give polynomial dependence in their one-dimensional model.
 
-Several recent results concern different spectral bounds. Tao
+Pairing scales \(r_i r_j\asymp h\ell^2\) absorbs the \(\ell^{-2}\)
+size of the mixed Hessian at separation \(\ell\). The cutoff distance
+affects only the prefactor and starting levels. On the full
+\(C_1h^\rho\)-neighborhood, Lemma~\ref{lem:sep} gives phase separation
+\(c_1a^2\) and, by direct comparison with the parent, mass fraction
+\(c_2A^{-4}a^{2\delta}\). Squaring this fraction gives \(A^{-8}\)
+in \eqref{eq:gain}. The spacing of contractions costs one logarithm.
+
+\paragraph{Fourier decay and covers.}
+Baker--Khalil--Sahlsten \cite{BKS} obtain the generalized fractal
+uncertainty exponent \(n/2-\delta+\epsilon\) and the corresponding
+essential gap for Zariski-dense groups with \(\delta\le n/2\).
+The Fourier decay rate persists at finite index. See Remark 1.10 and
+Corollary 1.22 on arXiv, corresponding to Remark 1.8 and Corollary 1.9
+in the authors' manuscript.
+The gain depends on affine nonconcentration parameters \(C,\kappa\)
+of the Patterson--Sullivan measure, without a separate doubling constant.
+In a boundary chart at most a fraction \(Cu^\kappa\) of the mass of
+a ball of radius \(r\) centered on the support lies within \(ur\) of any
+affine hyperplane. Our \(a\) controls one chord projection per direction,
+with \(A\) used separately for masses. These different parameters give
+no direct numerical ordering. For Zariski-dense Schottky groups in
+\(\HH^3\), Li--Naud--Pan \cite[Remark 1.2(2)--(3)]{LNP} already observed
+that the unchanged Patterson--Sullivan measure gives the same Fourier
+decay rate and hence a common essential gap for the Selberg zeta
+function on every finite cover.
+
+\subsection{How the qualitative conclusions follow}\label{sec:jordan}
+
+\paragraph{Reduction to the smallest sphere.}
+Suppose \(m<n\). Let \(V\) be the Lorentz span of the null rays over
+\(\Lambda\), as in Section~\ref{sec:geom}, and \(W=V^\perp\).
+Write \(\gamma=(\bar\gamma,Q_\gamma)\) on \(V\oplus W\).
+Since \(O(W)\) is compact, a compact set of restrictions to \(V\)
+has only finitely many preimages in \(\Gamma\). The projected group
+is discrete and the kernel is finite, hence trivial by torsion-freeness.
+The convex hull and the orbit distances from \(o\) are unchanged, so
+the projected action on \(\HH^{m+1}\) is convex cocompact with the
+same exponent. After passage to finite index its restriction is
+orientation preserving and Zariski dense in the minimal space. Indeed,
+the rank-one subgroup reduction in \cite[\S3]{LP} gives a hyperbolic
+subspace with Zariski-dense restriction. Its boundary contains the
+unchanged limit set, so minimality forces the whole space. We use
+only this reduction, independent of the parabolic hypothesis in
+the mixing theorem of \cite{LP}.
+
+Here is the kernel calculation needed to lift the estimate back to the
+ambient manifold. In local lifts write \(x=(c_w\bar x,w)\),
+\(y=(c_v\bar y,v)\), where \(c_w=(1+|w|^2)^{1/2}\) and \(w,v\in W\).
+The Lorentz product gives exactly
+\[
+ 2\cosh d(x,\gamma y)
+ =c_wc_v\,2\cosh\bar r_\gamma-2\langle w,Q_\gamma v\rangle,
+ \qquad \bar r_\gamma=d(\bar x,\bar\gamma\bar y).
+\]
+On compact patches the last term is bounded uniformly in \(Q_\gamma\).
+Omitting it before taking the power \(-s\) on long orbits costs an error
+\(O_s(e^{-(\rpart s+1)\bar r_\gamma})\), locally uniformly in \(s\).
+With superscripts indicating boundary dimension, the orbit sums
+\eqref{eq:orbit} thus satisfy
+\[
+ P_s^{(n)}(x,y)=(c_wc_v)^{-s} P_s^{(m)}(\bar x,\bar y)+H_s(x,y).
+\]
+The identity starts in absolute convergence. The difference \(H_s\)
+is holomorphic for \(\rpart s>\delta-1\), since the errors sum normally
+and the finitely many short terms are entire. The leading term is a
+pullback by a submersion with a nonvanishing weight. A nonzero leading
+Laurent coefficient survives by testing with small normal bumps of
+nonzero weighted integral. This argument allows arbitrary orthogonal
+normal holonomy.
+
+In either dimension the large-distance free kernel identifies the
+nonreal pole orders of \(P_s\) with those of the scalar resolvent
+in this region, as in Lemma~\ref{lem:scatkernel}. For \(m=1\) the
+diagonal calculation in that lemma needs one change. The third
+hypergeometric parameter in \eqref{eq:free} equals the sum of the
+first two. The logarithmic expansion
+(\href{https://dlmf.nist.gov/15.8.E10}{DLMF 15.8.10} with integer
+parameter zero) gives
+\(G_s(r)=-(2\pi)^{-1}\log r+O_s(1)\), locally uniformly at nonreal
+\(s\). This is locally integrable and gives the same unit flux.
+
+For \(\delta>m/2\) choose a gain smaller than \(\delta-m/2\) and use
+the physical half-plane of the projected Laplacian, including when the
+projected quotient is compact. For \(\delta\le m/2\) apply
+\cite[Theorem 2]{DJ} if \(m=1\) and \cite[Theorem 1.6 and \S5.2]{BLT}
+if \(m\ge2\). Their boundary estimates persist on finite covers since
+the limit set and its regular measure are unchanged. When \(m=n\)
+the same argument applies without the kernel lift. For each cover,
+intersect its subgroup with the chosen finite-index subgroup to apply
+the oriented result upstairs. Pullback and averaging descend finiteness
+of poles. Shrinking the gain below one and leaving slack at the open
+edge give the nonreal assertion. Real scattering poles in the target
+region lie in a compact interval by nonnegativity of the Laplacian.
+
+\paragraph{The Jordan filtration.}
+Theorem~\ref{th:orders} follows from Hadfield's argument and
+absolute convergence. On an oriented quotient put
+\(\lambda_0=z=s-n\) for nonreal \(s\) in \cite[Theorem 1, \S4.1, Proposition 10 and
+\S7]{Had}. The exceptional parameters are real. At each Jordan order,
+a nonzero band \(j\ge1\) requires a generalized resonant state at
+\(z+j\) for the parallel transport flow on symmetric tensors of the
+bundle orthogonal to the velocity. For compactly supported tensor
+tests the finite-time pairing is entire. Parallel transport has norm
+one, so unfolding the long-time pairing at parameter \(w\), as in
+\eqref{eq:flow}, bounds it on compact patches by a constant times
+\[
+ \sum_\gamma e^{-(\rpart w+n)d(o,\gamma o)} .
+\]
+Normal convergence for \(\rpart w>\delta-n\) excludes tensor flow
+poles there, since product tests detect every polar coefficient.
+Thus every positive band vanishes when \(\rpart s>\delta-1\), since then
+\(\rpart(z+j)>\delta-n\).
+
+On band zero Hadfield's fiber pushforward identifies the two spaces
+at every step of the Jordan filtration. The largest Jordan length gives
+the Laurent order, since \(s\mapsto s(n-s)\) is unramified at nonreal
+\(s\). Equality of total dimensions alone would not give this conclusion.
+On the orientation double cover the pushforward commutes with the deck
+isometry. Pullback identifies the downstairs filtrations with the
+invariant parts upstairs, so taking invariants gives the same filtered
+isomorphism downstairs. This proves the comparison and transfers
+the qualitative scattering bound to nonreal flow poles. By unitarity
+the real flow poles in the target region lie in
+\([\delta-n-\eps_M,0]\). Section~\ref{sec:kernel}
+gives an alternative proof entirely with scalar kernels.
+
+\subsection{Other spectral bounds}
+
+Naud \cite[Theorem 1.3]{Naud} treated surfaces by transfer operators.
+For a \(C^2\) Axiom A flow on a complete Riemannian manifold,
+Stoyanov
+\cite[Theorem 1.1 and Corollary 1.4]{Sto} obtains contraction and a
+dynamical zeta strip under local nonintegrability, regular distortion
+along unstable manifolds over the basic set and uniformly Lipschitz
+local stable holonomies. For \(0<\delta<n/2\) see the zeta and
+resolvent results of Guillarmou--Naud
+\cite[Theorem 2.5 and Corollary 2.6]{GN}.
+Bourgain--Dyatlov \cite[Theorems 1 and 2]{BD} proved a gap below
+the real frequency axis for every convex cocompact hyperbolic surface,
+including \(\delta>1/2\).
+
+For Zariski-dense groups, apply the Haar matrix coefficient estimate of
+Sarkar--Winter \cite[Theorem 1.2]{SW} to functions invariant under
+rotations of the normal frame. The Liouville correlation is then
+\(C(f,g)e^{(\delta-n)t}+O_{f,g}(e^{(\delta-n-\eta)t})\)
+with \(\eta>0\) independent of the tests. Its Laplace transform has
+at most the leading pole in \(\rpart z>\delta-n-\eta\), giving the
+qualitative flow assertion since product tests detect every pole.
+
+Tao
 \cite[Theorem A.1]{Tao} obtains a gap below the real axis if the real
 hyperbolic limit set contains no round circle. Jin, A.~Zhang and
 H.~Zhang \cite[Theorem 1.3 and Remark 1.4]{JZZ} give an explicit
@@ -207,15 +376,12 @@ no complex circle. For instance, in the quasi-Fuchsian case with
 more than \(\delta-1\), whereas \eqref{eq:main} only asserts a positive
 improvement.
 
-Our purpose is to give a quantitative proof of the pressure bound
-that also works inside a proper round sphere and to relate the two
-resolvents directly. The cancellation argument follows the method of
-\cite{DJ,BLT}. Related complementary partitions occur in our work on
-damped waves and entropy \cite{PWd,PWc,PWe}. We give the full argument
-here. The only spectral inputs in the proof of Theorem~\ref{th:main}
-are meromorphic continuation and the published microlocal implication
-of Dyatlov--Zahl \cite[Theorem 3]{DZ}. No result from a preprint is
-needed.
+The proof in Sections~\ref{sec:geom}--\ref{sec:kernel} is independent
+of the preceding reductions. Its spectral inputs are meromorphic
+continuation and the microlocal implication of Dyatlov--Zahl
+\cite[Theorem 3]{DZ}. Section~\ref{sec:degenerate} uses
+\cite[Theorem 1.2]{GN} for the obstruction to a dimension-only gain.
+No preprint result is required.
 
 \section{Pressure and boundary geometry}\label{sec:geom}
 
@@ -288,8 +454,17 @@ The space \(V\cap\HH^{n+1}\) is a \(\Gamma\)-invariant copy of
 Since \(o\) lies in this subspace, its ideal boundary is a great
 \(S^m\). The spanning property excludes containment in any proper
 round subsphere of \(S^m\). Only the choice of directions below is
-made in \(S^m\). We do not replace the quotient by one of smaller
-dimension.
+made in \(S^m\). The quantitative argument keeps the original quotient.
+
+In boundary charts for a Zariski-dense action the corresponding
+pointwise nonconcentration estimate is due to Sarkar--Winter
+\cite[Proposition 6.6]{SW}, recalled in \cite[Proposition 5.3]{BLT}.
+For measure nonconcentration of the Patterson measure in the
+non-Fuchsian setting see Stratmann--Urba\'nski \cite[Theorem 2]{SU}.
+The relevant chart here is in the minimal sphere. When \(m<n\),
+directions perpendicular to its linear span have identically zero
+projection on all chords. We give the geometric argument in the
+centered metric so that \(a\) enters the phase estimate directly.
 
 \begin{lemma}[Directional spread]\label{lem:spread}
 There are \(0<a,r_*\le1\) such that, given \(x\in\Lambda\), a unit
@@ -522,6 +697,16 @@ gives the asserted choice of \(p_0\).
 
 \subsection{One contraction}
 
+We specialize the weighted averaging argument of
+\cite[\S7.2, (33)--(36)]{PWd}. The representative phase, conditional
+average with a pointwise first step, and simultaneous choice of two
+inputs by squared deviations at two outputs are the same as there.
+Here Lemma~\ref{lem:sep} supplies separation on every paired product,
+so there is no need to count a subset of successful steps. A scaled
+Lipschitz seminorm controls oscillation and lets us retain the explicit
+mass fraction \(p_0\) throughout. Related complementary partitions
+occur in \cite{PWc,PWe}. We include the argument.
+
 Normalize \(\nu\) on the two root cells to probability measures
 \(\mu_x,\mu_y\). Select indices \(i=\lceil N/3\rceil+mk\) for
 integers \(m\ge0\) in the allowed range, with \(j=N-i\). The stride
@@ -716,7 +901,10 @@ Moreover,
 \]
 Equations \eqref{eq:alpha} and \eqref{eq:parameters} give
 \eqref{eq:gain}, decreasing the dimensional constant to accommodate
-the cap \(1/2\). The radius \(r_*\) affects the starting scale only.
+the cap \(1/2\). The radius \(r_*\) and the distance of the cutoff
+from the diagonal affect the starting scale. In \eqref{eq:N} the
+latter changes \(N\) by a bounded additive term for each fixed cutoff.
+Neither enters \(p_0,\theta,k\) or the exponent \(\alpha\).
 Every finite cover has the same centered limit set, so the same
 measure and directions work in \eqref{eq:ahl} and \eqref{eq:spread}.
 Section~\ref{sec:kernel} transfers the same gain to the flow. We obtain
@@ -726,7 +914,9 @@ exceptions over all covers.
 
 \section{A common orbit kernel for the two resolvents}\label{sec:kernel}
 
-We prove Theorem~\ref{th:orders} on
+We now give a scalar proof of Theorem~\ref{th:orders}, independent
+of the Jordan filtration argument in Section~\ref{sec:jordan}.
+We work on
 \[
  \Omega=\{s\in\CC:\rpart s>\delta-1,\ \ipart s\ne0\}.
 \]
@@ -740,8 +930,10 @@ The sum converges initially for \(\rpart s>\delta\).
 On the chosen patches \(r_\gamma=d(o,\gamma o)+O(1)\) uniformly.
 Consequently, a holomorphic error per long orbit bounded by
 \(C e^{-(\rpart s+1)r_\gamma}\), with \(C\) locally uniform in \(s\),
-sums normally on \(\Omega\). Only finitely many group elements can
-have short distances anywhere on the two patches.
+sums normally on \(\Omega\). This is the source of the strict width-one
+condition \(\rpart s+1>\delta\). The argument gives no comparison at
+\(\rpart s=\delta-1\) or at real parameters. Only finitely many group
+elements can have short distances anywhere on the two patches.
 
 Guillarmou--Naud \cite[Proposition 2.2]{GN} compare the resolvent
 near the leading line with a Poincar\'e series using \(e^{-s r_\gamma}\).
@@ -955,14 +1147,19 @@ gain and does not require a scattering pole at \(s=\delta\).
 
 \section{Degeneration of the gain}\label{sec:degenerate}
 
-Guillarmou--Naud \cite[Theorem 1.2]{GN} prove that for each
-\(\eta>0\) there are infinitely many scattering poles in
+We apply Guillarmou--Naud \cite[Theorem 1.2]{GN} only to the
+orientation-preserving groups constructed below, in keeping with the
+rotational parts in \(\SO(n)\) in their \S2.1. For each \(\eta>0\)
+there are infinitely many scattering poles in
 \begin{equation}\label{eq:gn}
  -n\delta-\eta<\rpart s<\delta .
 \end{equation}
-In particular any gain in Theorem~\ref{th:main} is at most
-\((n+1)\delta\). To see the obstruction for both operators while
-retaining Zariski density, we give a family for which \(\delta\to0\).
+Thus on these examples any scattering gain, and hence any gain common
+to both families, is at most \((n+1)\delta\). Indeed, for a larger gain
+one could choose \(\eta\) so small that the entire strip lies in the
+claimed finite-pole region. Infinitude of poles need not descend from
+an orientation cover. To obstruct a gain for the flow alone we will
+also put the strip strictly inside \(\rpart s>\delta-1\).
 
 \begin{proof}[Completion of Theorem~\ref{th:quant}]
 Put \(d=n+1\). Take the boosts of length \(L\) from the origin along
@@ -1021,13 +1218,14 @@ They span \(\mathfrak{so}(d,1)\), so the closure contains the identity
 component of \(\SO(d,1)\). This component is Zariski dense in the
 special orthogonal group, since its complexification is connected.
 
-Given any proposed common gain \(\eps>0\), choose \(L\) large and
-then \(\eta>0\) so that \((n+1)\delta_L+\eta<\min(\eps,1)\).
+Given a proposed dimension-only gain \(\eps>0\) for either family,
+choose \(L\) large and then \(\eta>0\) so that \((n+1)\delta_L+\eta<\min(\eps,1)\).
 The infinitely many poles in \eqref{eq:gn} satisfy both
 \(\rpart s>\delta_L-\eps\) and \(\rpart s>\delta_L-1\).
-Their real parts are bounded, so along a subsequence their imaginary
-parts tend to infinity in absolute value. Theorem~\ref{th:orders}
-transfers this subsequence to the scalar flow. This proves the
+Meromorphy and the bounds on the real parts give a nonreal subsequence
+\(s_j\) with \(|\ipart s_j|\to\infty\). The second inequality lets us
+apply Theorem~\ref{th:orders} to this subsequence. By the first,
+the resulting flow poles satisfy \(\rpart z_j>\delta_L-n-\eps\). This proves the
 claimed failure of uniformity in each fixed dimension.
 \end{proof}
 
@@ -1059,18 +1257,27 @@ many poles are analytic.
 
 \section*{Author contributions and use of AI}
 
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper.
+
+AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{99}
 \small
-\setlength{\itemsep}{0.35em}
+\setlength{\itemsep}{0.23em}
+\setlength{\parskip}{0pt}
 
 \bibitem{BLT}
 A.~Backus, J.~Leng and Z.~Tao,
 The fractal uncertainty principle via Dolgopyat's method in higher dimensions,
 \emph{Anal. PDE} \textbf{18} (2025), no.~7, 1769--1804.
 \doi{10.2140/apde.2025.18.1769}.
+
+\bibitem{BKS}
+S.~Baker, O.~Khalil and T.~Sahlsten,
+Fourier decay from \(L^2\)-flattening,
+\href{https://homepages.math.uic.edu/~khalil/publications/Fourier.pdf}{authors' manuscript}.
+See also \arx{2407.16699} (2024).
 
 \bibitem{BD}
 J.~Bourgain and S.~Dyatlov,
@@ -1111,7 +1318,7 @@ Wave decay on convex co-compact hyperbolic manifolds,
 C.~Hadfield,
 Ruelle and quantum resonances for open hyperbolic manifolds,
 \emph{Int. Math. Res. Not. IMRN} \textbf{2020} (2020), no.~5, 1445--1480.
-\doi{10.1093/imrn/rny066}.
+\doi{10.1093/imrn/rny066}. \arx{1708.01200}.
 
 \bibitem{JZZ}
 L.~Jin, A.~Zhang and H.~Zhang,
@@ -1123,6 +1330,19 @@ D.~Kelmer, O.~Khalil and P.~Sarkar,
 Strong spectral gap for geometrically finite hyperbolic manifolds,
 preprint (2026), \arx{2603.20552}.
 
+\bibitem{LNP}
+J.~Li, F.~Naud and W.~Pan,
+Kleinian Schottky groups, Patterson--Sullivan measures, and Fourier decay,
+\emph{Duke Math. J.} \textbf{170} (2021), no.~4, 775--825.
+\doi{10.1215/00127094-2020-0058}.
+
+\bibitem{LP}
+J.~Li and W.~Pan,
+Exponential mixing of geodesic flows for geometrically finite hyperbolic
+manifolds with cusps,
+\emph{Invent. Math.} \textbf{231} (2023), no.~3, 931--1021.
+\doi{10.1007/s00222-022-01156-3}.
+
 \bibitem{Naud}
 F.~Naud,
 Expanding maps on Cantor sets and analytic continuation of zeta functions,
@@ -1133,7 +1353,7 @@ Expanding maps on Cantor sets and analytic continuation of zeta functions,
 Q.~Peng and P.~Wu,
 A uniform gap above half entropy and the spectral window transition
 on hyperbolic surfaces, preprint (2026).
-\doi{10.5281/zenodo.25733171}.
+\doi{10.5281/zenodo.25735171}.
 
 \bibitem{PWd}
 Q.~Peng and P.~Wu,
@@ -1145,7 +1365,7 @@ line in dimension at least three, preprint (2026).
 Q.~Peng and P.~Wu,
 Damped wave essential spectral gaps beyond the pressure line on
 manifolds with hyperbolic cusps, preprint (2026).
-\doi{10.5281/zenodo.25732134}.
+\doi{10.5281/zenodo.25734478}.
 
 \bibitem{SW}
 P.~Sarkar and D.~Winter,
@@ -1158,6 +1378,12 @@ L.~Stoyanov,
 Spectra of Ruelle transfer operators for Axiom A flows,
 \emph{Nonlinearity} \textbf{24} (2011), no.~4, 1089--1120.
 \doi{10.1088/0951-7715/24/4/005}.
+
+\bibitem{SU}
+B.~O.~Stratmann and M.~Urba\'nski,
+Diophantine extremality of the Patterson measure,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{140} (2006), no.~2,
+297--304. \doi{10.1017/S0305004105009114}.
 
 \bibitem{Sul}
 D.~Sullivan,
