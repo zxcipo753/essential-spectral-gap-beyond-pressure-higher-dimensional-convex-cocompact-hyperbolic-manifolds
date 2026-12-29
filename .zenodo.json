@@ -1,0 +1,30 @@
+{
+  "title": "Essential spectral gaps beyond the pressure line on convex cocompact real hyperbolic manifolds",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Let M be a non-elementary convex cocompact real hyperbolic manifold of dimension n + 1, with n ≥ 2 and critical exponent 0 &lt; δ &lt; n. In the common variable s, the scattering resolvent at s and the scalar geodesic flow resolvent at s − n have only finitely many poles in Re s ≥ δ − ε for some ε &gt; 0 depending on M. Their nonreal poles agree in location and order throughout Re s &gt; δ − 1.</p><p>The proof obtains cancellation for the logarithmic boundary phase by choosing directions in the smallest round sphere containing the limit set. It bounds the gain in terms of the regularity and directional spread of the limit set. Differentiating a common orbit kernel recovers arbitrary angular observables. The gain is uniform on the finite covers of a fixed manifold. A family of Zariski-dense groups with critical exponents tending to zero rules out a gain uniform over all manifolds of a given dimension.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "convex cocompact hyperbolic manifolds",
+    "fractal uncertainty principle",
+    "scattering resonances",
+    "Pollicott-Ruelle resonances",
+    "topological pressure"
+  ]
+}
