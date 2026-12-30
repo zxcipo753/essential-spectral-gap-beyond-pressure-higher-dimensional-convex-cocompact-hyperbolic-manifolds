@@ -142,61 +142,181 @@ def conditional_averaging():
 
 
 def contraction():
+    """Check the exceptional mass, Lipschitz reset, and level schedules."""
     count = 0
     dw = F(1, 32)
-    for root_p, theta, ell in product([F(1, 2), F(1, 5), F(1, 1000)],
-                                       [F(1), F(1, 4), F(1, 200)], [1, 4, 9]):
-        p = root_p**2
-        eta = theta * root_p / 128
+    for p, theta in product([F(1), F(1, 4), F(1, 10**6)],
+                            [F(1), F(1, 4), F(1, 200), F(1, 10**6)]):
+        eta = theta / 128
         tau = p * theta**2 / 2048
         err = theta / 16
-        check(err**2 == 8 * tau / p, "two error bounds")
-        check(4 * tau / err**2 + p / 4 < p, "positive remaining mass")
-        check(4 * err + 16 * eta / root_p == 3 * theta / 8 < theta,
-              "four corner contradiction")
-        k = ell
-        while (1 + 4 * dw / eta) > F(16**k, 2):
+        check(4 * tau / err**2 + 2 * tau < p, "positive remaining mass")
+        check(4 * err + 4 * eta == 9 * theta / 32 < theta,
+              "two surviving columns")
+        # A sample dimensional displacement constant, with b = theta.
+        k = 2
+        while F(1, 16**k) > theta / 256 or (1 + 4 * dw / eta) > F(16**k, 2):
             k += 1
         check((1 + 4 * dw / eta) / 16**k <= F(1, 2) <= 1 - tau, "Lipschitz reset")
-        check(1 - p + p * (1 - tau)**2 <= 1 - p * tau < 1, "strict loss")
-        for N in (90, 601, 1600, 10000):
-            levels = list(range((N + 2) // 3, 2 * N // 3 + 1, k))
-            check(abs(len(levels) - F(N, 3 * k)) <= 2, "block count")
-            check(all(i + k <= 2 * N // 3 + k and N - i <= 2 * N // 3
-                      for i in levels), "scale margins")
-            check(all(N - a == N - b + k for a, b in zip(levels, levels[1:])),
-                  "input coarsening")
+        check(F(1, 64) + F(1, 16**k) <= F(1, 32), "cluster in one ball")
+        for q in (F(0), F(1, 1000), F(1, 3), F(3, 4)):
+            check(1 - q + q * (1 - tau)**2 <= 1 - q * tau <= 1, "split loss")
+        for n, sigma in product((2, 5), (F(1, 3), F(2))):
+            for dim in (sigma, F(n)):
+                edge = dim / (dim + sigma)
+                for rho in (edge, edge + (1 - edge)/100, (1 + edge)/2, F(1)):
+                    g = rho * sigma - (1 - rho) * dim
+                    if rho == edge:
+                        check(g == 0, "strict threshold")
+                        continue
+                    u = g / (2 * rho - 1)
+                    trim = g / (4 * (dim + sigma))
+                    check(0 < u <= sigma and 0 < 2*trim <= (2*rho - 1)/4,
+                          "scale window")
+                    N = 10000
+                    start, end = (1 - rho + trim)*N, (rho - trim)*N
+                    i0 = -(-start.numerator // start.denominator)
+                    i1 = end.numerator // end.denominator
+                    levels = list(range(i0, i1 + 1))
+                    check((2*rho - 1)*N/2 <= len(levels) <= 2*(2*rho - 1)*N,
+                          "number of levels")
+                    check(max(N - i0, i1) <= (rho - trim)*N, "scale margins")
+                    classes = [levels[j::k] for j in range(k)]
+                    check(sorted(i for row in classes for i in row) == levels,
+                          "residue classes exhaust paired levels")
+                    check(all(N - a == N - b + k for row in classes
+                              for a, b in zip(row, row[1:])), "input coarsening")
+                    check(sigma*(i1 + 1) - dim*i0 >= 3*g*N/4 - dim,
+                          "available entropy in units of log S")
+                    check((3*g*N/4 - g*N/4 - g*N/8) / len(levels) > u/6,
+                          "allowance for missing scales before rounding")
+                    count += 1
+    return count
+
+
+def energy_tree():
+    """Exact finite tilted probabilities, entropy chain rule and split weights.
+
+    Check log identities by exponentiating after clearing denominators.
+    The factor (1-tau*q)^(-1) is the exact reciprocal split loss.
+    """
+    count = 0
+    for nums in ((1, 2, 3, 4), (7, 1, 0, 2), (1, 0, 0, 0), (3, 3, 3, 3)):
+        # Base masses proportional to (1,2,3,4), squared output values <= 1.
+        base = [F(i, 10) for i in range(1, 5)]
+        vals = [F(v, 10 * i) for i, v in enumerate(nums, 1)]
+        Z = sum(b * v for b, v in zip(base, vals))
+        P = [b * v / Z for b, v in zip(base, vals)]
+        D = sum(nums)
+        check(P == [F(m, D) for m in nums], "output tilt")
+        entropy, chain, jensen = F(1), F(1), F(1)
+        tau = F(1, 2048)
+        for start in (0, 2):
+            parent = sum(P[start:start + 2])
+            if not parent:
+                continue
+            chain *= (1 / parent)**sum(nums[start:start + 2])
+            for j in range(start, start + 2):
+                if not nums[j]:
+                    continue
+                entropy *= (1 / P[j])**nums[j]
+                chain *= (parent / P[j])**nums[j]
+                jensen *= (vals[j] / Z)**nums[j]
+        check(entropy == chain and jensen >= 1, "entropy chain and log Jensen")
+
+        def split(indices):
+            mass = sum(P[j] for j in indices)
+            if len(indices) == 1 or not mass:
+                return F(1)
+            halves = [indices[:len(indices)//2], indices[len(indices)//2:]]
+            w = [sum(P[j] for j in g) / mass for g in halves]
+            q = 1 - max(w)
+            total = sum(weight * (1 if j == w.index(max(w)) else (1 - tau)**2)
+                        * split(g) for j, (weight, g) in enumerate(zip(w, halves)))
+            return total / (1 - tau * q)
+
+        check(0 < split(list(range(4))) <= 1, "weighted split induction")
+        count += 1
+    return count
+
+
+def exceptional_cells():
+    """Exact block averages with different bad rows on different paths."""
+    count = 0
+    base = F(31, 32)
+    r = base**4
+    for k, total in ((2, 11), (3, 14), (4, 17)):
+        blocks = [list(range(a, min(a + k, total))) for a in range(0, total, k)]
+        for path, parity in product(range(6), (0, 1)):
+            # Weights in quarters. A zero includes the case of a bad cell.
+            weights = [0 if (i+path) % 5 == 0 else (2*i+path) % 4 + 1
+                       for i in range(total)]
+            selected = blocks[parity::2]
+            choices = list(product(*selected))
+            average = F(0)
+            for row in choices:
+                check(all(j-i >= k for i, j in zip(row, row[1:])), "block stride")
+                average += base**sum(weights[i] for i in row)
+            exact, bound = F(1), F(1)
+            for block in selected:
+                exact *= sum(base**weights[i] for i in block) / len(block)
+                bound *= 1 - (1-r) * sum(weights[i] for i in block) / (4*k)
+            check(average / len(choices) == exact <= bound,
+                  "independent block average and chord bound")
             count += 1
     return count
 
 
 def quantitative_dependence():
-    """Test the geometric gain bound with a dyadic rational model.
-
-    Fixed numerical prefactors here only model dimensional constants.
-    Use a=b^2 and 2*delta=m so all powers are rational.
-    """
+    """Sample b, p, and p*theta^2. Model dimensional prefactors only."""
     count = 0
     for a_exp, A_exp, m in product(range(1, 6), range(5), range(1, 13)):
-        b = F(1, 2**a_exp)
-        a = b**2
+        root = F(1, 2**a_exp)
+        a = root**2
         A = F(2**A_exp)
-        radius = a**2 / 128
-        ell = 1
-        while F(4, 16**ell) >= radius:
-            ell += 1
-        check(F(1, 16**ell) >= radius / 64, "least descendant depth")
-        p = a**m / (16 * A**4)
-        theta = a**2 / 32
-        eta = theta * b**m / (4 * A**2 * 128)
+        b = a / 64
+        # delta=m/2. Compare the ball of radius at/64 with radius 3t.
+        p = root**m / (256**6 * A**2)
+        check(p**2 <= (b / 3)**m / A**4, "slab mass lower bound")
+        theta = b / 32
         tau = p * theta**2 / 2048
-        check(eta**2 == theta**2 * p / 128**2, "square-root mass dependence")
-        check(p * tau == a**(2 * m + 4) / (2**29 * A**8), "power of A and a")
-        k = ell
-        while (1 + F(1, 8) / eta) > F(16**k, 2):
-            k += 1
-        check(k <= 8 * (1 + A_exp + 2 * a_exp), "sample logarithmic depth")
+        check(tau == root**(m + 4) / (2**81 * A**2), "power of A and a")
+        check(a / 32 - b == b and a / 64 + F(1, 16) < F(1, 8), "slab radii")
         count += 1
+    return count
+
+
+def principal_parts():
+    """Test shifting a finite Laurent part and the regularized recurrence."""
+    count = 0
+    for n in range(2, 11):
+        for s in (F(1, 3), F(n, 2), F(n, 2) - 1, F(n, 2) - 2, F(-1, 2)):
+            if s <= -1 or s == 0:
+                continue
+            C = s + 1 - F(n, 2)
+            zero = int(C.denominator == 1 and C <= 0)
+            for length in range(7):
+                # A holomorphic unit 1+2u times u^zero on a pole of this order.
+                out = {}
+                for j in range(1, length + 1):
+                    for degree, coeff in ((zero, 1), (zero + 1, 2)):
+                        if j > degree:
+                            out[j - degree] = out.get(j - degree, 0) + coeff * (-1)**j
+                check(max((i for i, val in out.items() if val), default=0)
+                      == max(0, length - zero), "nilpotency index after shift")
+                count += 1
+            check(all(rising(s, p) for p in range(9)), "angular denominators")
+            if zero:
+                # Here 1/Gamma(C+j) is zero or the reciprocal of a factorial.
+                prev = F(0)
+                for j in range(10):
+                    term = (F(0) if C + j <= 0 else
+                            rising(s, 2 * j) / (factorial(j) * factorial(int(C + j - 1))))
+                    if j:
+                        check(j * (C + j - 1) * term ==
+                              (s + 2*j - 2) * (s + 2*j - 1) * prev,
+                              "regularized radial coefficient")
+                    prev = term
     return count
 
 
@@ -205,6 +325,26 @@ def rising(x, j):
     for i in range(j):
         out *= x + i
     return out
+
+
+def zero_parameter():
+    """Taylor cancellation at zero and the mixed logarithmic derivative."""
+    count = 0
+    for p in range(9):
+        r = min(1, p)
+        check(rising(F(1), p-r) == factorial(p-r), "unit at zero")
+        for s in (F(-1, 3), F(1, 7), F(2)):
+            check(rising(s, p) == rising(s, r) * rising(s+r, p-r),
+                  "reduction to linear tests")
+            count += 1
+    # U(x,y) = 1 + A*x + B*y + (A*B+E)*x*y at the origin.
+    # Direct coefficient of x*y in U^(-s) plus s E has a double zero.
+    for a, b, e in product((F(1), F(-2, 5)), (F(0), F(3)), (F(0), F(-1, 7))):
+        for s in (F(-1, 5), F(0), F(3, 4)):
+            mixed = -s*(a*b + e) + s*(s+1)*a*b
+            check(mixed + s*e == s*s*a*b, "mixed cancellation")
+            count += 1
+    return count
 
 
 def radial_series():
@@ -289,31 +429,89 @@ def boost_words():
     return checked
 
 
+def cover_edges():
+    """Cycle bases and word bookkeeping for small Schreier graphs."""
+    count = 0
+    for size in (1, 2, 3, 5):
+        b = 3
+        # Shift, transposition, identity. Includes nonnormal covers.
+        def step(v, letter):
+            if abs(letter) == 1:
+                return (v + (1 if letter > 0 else -1)) % size
+            if abs(letter) == 2 and size >= 2 and v < 2:
+                return 1 - v
+            return v
+
+        edges = [(v, i) for v in range(size) for i in range(1, b + 1)]
+        tree = {(v, 1) for v in range(size-1)}
+        cycles = 0
+        for v, i in edges:
+            if (v, i) in tree:
+                continue
+            # A nontree edge closed via the shift tree.
+            boundary = [0] * size
+
+            def push(a, j, w):
+                boundary[a] -= w
+                boundary[step(a, j)] += w
+
+            push(v, i, 1)
+            for a in range(v):
+                push(a, 1, 1)
+            for a in range(step(v, i)):
+                push(a, 1, -1)
+            check(not any(boundary), "averaged endpoint cancellation")
+            cycles += 1
+        check(cycles == 1 + (b-1)*size, "cycle dimension")
+        letters = (-3, -2, -1, 1, 2, 3)
+        words = [()]
+        for length in range(1, 5):
+            words = [w+(j,) for w in words for j in letters if not w or j != -w[-1]]
+            for word in words:
+                dest = list(range(size))
+                for j in word:
+                    dest = [step(v, j) for v in dest]
+                check(sorted(dest) == list(range(size)), "one target per source")
+                for i, j in product(range(1, 4), repeat=2):
+                    a, c = 0, len(word)
+                    while a < len(word) and abs(word[a]) == i:
+                        a += 1
+                    while c > a and abs(word[c-1]) == j:
+                        c -= 1
+                    if a == c:
+                        check(i != j or a == len(word), "empty middle word")
+                    else:
+                        check(abs(word[a]) != i and abs(word[c-1]) != j,
+                              "middle word avoids both end axes")
+                    count += 1
+    return count
+
+
 def strip_parameters():
     count = 0
     branches = set()
     cases = []
-    for n, alpha in product(range(2, 13), [F(1, 5), F(1, 5000), F(1, 10**12), F(3)]):
+    for n, alpha in product(range(2, 13), [F(1, 5), F(1, 5000), F(1, 10**12), F(1, 2)]):
         half = F(n, 2)
-        # Include exact equality at both switching surfaces.
         values = {n * q for q in (F(1, 20), F(1, 2), F(50001, 100000), F(9, 10))}
-        values.update((half + alpha / 4, half + alpha / 2, half + alpha,
-                       n - 4 * alpha, n - 2 * alpha))
+        values.update((half + alpha / 2, half + alpha, half + 2*alpha))
         cases.extend((n, d, alpha) for d in sorted(values) if 0 < d < n)
     for n, delta, alpha in cases:
-        rho = 1 - min(F(1, 8), alpha / (2 * (n - delta)))
-        beta = F(n, 2) - delta + alpha / 2
-        eps = min(F(1, 2), alpha / 4)
-        check(F(7, 8) <= rho < 1 and rho - F(2, 3) >= F(1, 12), "available levels")
+        beta = F(n, 2) - delta + alpha
+        eps = alpha / 2
+        for xi in (alpha / 4, (n - delta) / 8, 2 * (n - delta)):
+            rho = 1 - min(F(1, 8), xi / (n - delta))
+            g = rho * delta - (1 - rho) * delta
+            check(F(7, 8) <= rho < 1 and g >= 3 * delta / 4
+                  and g / (2*rho - 1) == delta, "matched exponents")
+            check(-F(n, 2) + rho * (n - delta) + alpha >= beta - xi, "area conversion")
         branches.add((beta > 0) - (beta < 0))
-        check(0 < eps <= F(1, 2) and eps <= alpha / 4, "band margin")
-        check(-F(n, 2) + rho * (n - delta) + alpha >= beta, "area conversion")
+        check(0 < eps < alpha <= F(1, 2), "band margin")
         y = delta - F(n, 2) - eps
         if beta > 0:
-            check(y - (-beta + alpha / 8) == 3 * alpha / 8 - eps >= alpha / 8,
-                  "strict margin at the closed edge")
+            check(y - (-beta + alpha / 4) == alpha / 4 > 0, "closed edge")
         else:
-            check(y >= alpha / 4 > 0, "physical sheet")
+            check(y >= alpha - eps > 0, "physical sheet")
         re_s, re_z = F(n, 2) + y, y - F(n, 2)
         check(re_s == re_z + n == delta - eps > delta - 1, "band shift")
         # Complex s(n-s) for lambda=17+i*y.
@@ -325,15 +523,16 @@ def strip_parameters():
 
 
 def obstruction():
-    """Strict strip intersection after choosing a sufficiently small exponent."""
+    """Both edges of the width-one comparison with the Schottky strip."""
     count = 0
-    for n, eps in product(range(2, 13), (F(1, 10000), F(1, 3), F(1), F(2))):
-        margin = min(eps, F(1))
-        delta = margin / (3 * (n + 1))
-        eta = margin / 3
-        lower = -n * delta - eta
-        check(max(delta - eps, delta - 1) < lower < delta, "common nonreal strip")
-        count += 1
+    for delta in (F(1, 10000), F(1, 3), F(1, 2), F(3, 5)):
+        cap = delta + delta**2
+        for eps in (cap + F(1, 10**6), (cap + 1)/2, F(1), F(2)):
+            eta = (min(eps, 1) - cap) / 2
+            lower = -delta**2 - eta
+            check(eta > 0 and max(delta - eps, delta - 1) < lower < delta,
+                  "Schottky strip fits both domains")
+            count += 1
     return count
 
 
@@ -341,10 +540,15 @@ def main():
     print("Tangent reflection checks", geometry())
     print("Exact demodulated rows and Gram row sums", conditional_averaging())
     print("Contraction and level schedules", contraction())
+    print("Tilted energy trees", energy_tree())
+    print("Exceptional input paths", exceptional_cells())
     print("Quantitative dependence checks", quantitative_dependence())
     print("Radial ODE coefficients", radial_series())
+    print("Principal part shifts", principal_parts())
+    print("Zero parameter identities", zero_parameter())
     print("Angular coefficient comparisons", angular_coefficients())
     print("Reduced boost words", boost_words())
+    print("Covering graph word cases", cover_edges())
     print("Strip parameter checks", strip_parameters())
     print("Nonuniformity strip checks", obstruction())
     print("PASS. Finite exact checks only. The spectral argument is analytic.")

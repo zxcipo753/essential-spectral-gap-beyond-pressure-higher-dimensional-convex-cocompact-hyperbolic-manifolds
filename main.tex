@@ -46,20 +46,28 @@ on convex cocompact real hyperbolic manifolds}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a non-elementary convex cocompact real hyperbolic manifold of
-dimension \(n+1\ge3\) and critical exponent \(0<\delta<n\), we quantify
-the improvement over the pressure line. If \(A\) is an Ahlfors regularity
-constant and \(a\) measures directional spread in the smallest round
-sphere containing the limit set, one can take
+On every finite cover of a non-elementary convex cocompact real
+hyperbolic manifold \(M\) of dimension \(n+1\ge3\) and critical
+exponent \(0<\delta<n\), the scattering resolvent at \(s\) and the scalar
+geodesic flow resolvent at \(s-n\) each have only finitely many poles in
+\(\rpart s\ge\delta-\eps_M\), where
 \[
- \eps_M\ge c_n\,\frac{a^{4\delta+4}}{A^8(1+\log(A/a))}.
+ \eps_M\ge c_n\,\frac{\delta\,a^{\delta+2}}
+ {A^2\log(\mathrm e n/\delta)\log(\mathrm e/a)} .
 \]
-The scattering resolvent at \(s\) and the scalar geodesic flow resolvent
-at \(s-n\) each have only finitely many poles in
-\(\rpart s\ge\delta-\eps_M\) on every finite cover. We obtain the bound
-by estimating cancellation on the full ambient neighborhood of the
-limit set. We also give an elementary scalar kernel proof that the
-two pole orders agree at nonreal \(s\) with \(\rpart s>\delta-1\).
+Here \(c_n>0\) is dimensional, \(A\) controls ball masses and \(a\)
+measures directional spread in the smallest round sphere containing
+the limit set. For \(\delta>n/2\) this bound alone need not put
+the edge to the left of \(\rpart s=n/2\). Classical Schottky examples with \(\delta\to0\)
+bound the possible gain above by \(\delta+\delta^2\). We use directional
+spread only on the input side of an oscillatory integral. On the output
+side we count splittings by the entropy of the output energy. A scalar
+orbit kernel also compares the principal parts of the two resolvents
+for \(\rpart s>\delta-1\), \(s\ne0\), with a correction at real
+zeros of the free kernel's leading coefficient. If \(0<\delta<1\),
+every connected finite cover \(M'\) has a flow residue at \(-n\)
+of rank at least \(b_1(M')\). On linear fiber inputs from compactly
+supported smooth divergence-free fields the rank is exactly \(b_1(M')\).
 \end{abstract}
 
 \section{Introduction}
@@ -88,8 +96,12 @@ and \(X\) for the generator of the unit-speed geodesic flow
 Both families continue meromorphically from right half-planes, acting
 on compactly supported smooth functions with distributional values
 \cite[\S4.2]{DZ}, \cite[\S6.3, Proposition 6.2]{DG}.
-For the second family we use scalar functions on all of \(SM\),
-with no weight. Put
+For the second family we use unweighted scalar functions on all of
+\(SM\). Its polar Laurent coefficients have finite rank here. Indeed
+\cite[Theorem 2 and the proof of Proposition 6.2, (6.5)]{DG}
+identifies the generalized resonant spaces by restriction along a
+strictly convex exhaustion, with unchanged finite rank.
+Put
 \begin{equation}\label{eq:coord}
  s=\frac n2-\ii\lambda,\qquad z=s-n=-\frac n2-\ii\lambda,
  \qquad s(n-s)=\frac{n^2}{4}+\lambda^2.
@@ -123,22 +135,33 @@ range the theorem leaves open in general how far one can go below
 
 \subsection{Pole orders and geometric constants}
 
-The order of a pole of a meromorphic operator is the largest
-index of a nonzero negative Laurent coefficient, with order zero at a
-regular point.
+The order \(o_T(s_0)\) of a pole of a meromorphic family \(T\) is the
+largest index of a nonzero negative Laurent coefficient, with value zero
+at a regular point. Write \(F(s)=\cR(s-n)\) in the next theorem.
 \begin{theorem}[Comparison of pole orders]\label{th:orders}
-For every \(s_0\) with \(\rpart s_0>\delta-1\) and \(\ipart s_0\ne0\),
-the families \(R(s)\) and \(\cR(s-n)\) have the same pole order at
-\(s_0\).
+Let \(\rpart s_0>\delta-1\), \(s_0\ne0\), and put
+\(\kappa=\ind_{\{n/2-1,n/2-2,\ldots\}}(s_0)\). Then
+\[
+ o_R(s_0)=\max\{o_F(s_0)-\kappa,0\}.
+\]
+In particular the orders agree at every nonreal point in this region.
 \end{theorem}
-Position observables already see the scattering poles. The converse
-requires controlling observables that depend on velocity. In
-Section~\ref{sec:kernel} we extract the leading term of each angular
-pairing by differentiating one scalar orbit sum. Every mixed derivative
-of the logarithm of its distance factor gains at least one exponential
-power in the orbit length. This accounts for the width one in
-Theorem~\ref{th:orders}. The result concerns orders of poles, without
-any identification of their algebraic multiplicities.
+Section~\ref{sec:kernel} proves the corresponding statement for
+principal parts, including those obtained from parameter-dependent
+tests. Position observables already detect all poles of the flow
+in this region. To handle velocity dependence we differentiate a
+single scalar orbit sum. The first derivative coupling the two ends
+of a geodesic gains one exponential power in its length. This accounts
+for the width one. The real correction comes from a simple zero of
+\(1/\Gamma(s+1-n/2)\). If \(\delta<1\), the omitted parameter
+\(s=0\) lies in the strip. There the constant and linear fiber
+harmonics together suffice to detect the order of the flow pole
+(Proposition~\ref{prop:zero}). In fact, integrating the mixed
+derivative kernel along a noncontractible loop gives differences of
+Busemann differentials, one difference for each lift of the
+corresponding closed geodesic, counted with multiplicity. Taylor coefficients in the base
+variable recover all moments of the signed endpoint differences.
+These moments distinguish cycles (Theorem~\ref{th:resrank}).
 
 Center the ball model in the convex hull of the limit set \(\Lambda\)
 and let \(S^m\subset S^n\) be the smallest round sphere containing
@@ -153,12 +176,18 @@ See \eqref{eq:ahl} and Lemma~\ref{lem:spread}.
 One may take a gain in Theorem~\ref{th:main} satisfying
 \begin{equation}\label{eq:gain}
  \eps_M\ \ge\ c_n\,
- \frac{a^{4\delta+4}}{A^8(1+\log(A/a))},
+ \frac{\delta\, a^{\delta+2}}
+ {A^2\log(\mathrm e n/\delta)\log(\mathrm e/a)},
 \end{equation}
 where \(c_n>0\) depends only on \(n\).
-For each \(n\ge2\), even among Zariski-dense groups, neither family
-admits a positive gain common to all \(M\).
+For each \(n\ge2\) there are Zariski-dense classical Schottky examples
+with \(\delta\to0\) on which any gain for either family is at most
+\(\delta+\delta^2\). In particular a dimension-only gain is impossible.
 \end{theorem}
+The cutoff resolvent bound corresponding to the scattering strip is
+given in \eqref{eq:cutoff}. The size of the gain is uniform in the
+cover. The constants in that bound may depend on the cover.
+
 For example, embed a closed hyperbolic surface group preserving a
 plane in \(\HH^3\). Then \(m=1\), \(n=2\) and \(\delta=1\).
 A direction normal to the boundary circle sees no first-order
@@ -167,57 +196,91 @@ tangent lines at distinct points of the circle nontrivially. We use
 these tangent directions for cancellation and retain the area of the
 full two-dimensional boundary in the scattering estimate.
 
-\subsection{The quantitative estimate and its precedents}
+\begin{theorem}[Residue on finite covers]\label{th:resrank}
+Suppose \(0<\delta<1\). For every connected degree \(N\) cover
+\(M'\to M\), including \(M\) itself,
+\[
+ \operatorname{rank}\left(\operatorname*{Res}_{z=-n}\cR_{M'}(z)\right)
+ \ \ge\ b_1(M')=1+N(b_1(M)-1),\qquad b_1(M)\ge2 .
+\]
+On inputs \((x,v)\mapsto\langle W(x),v\rangle\) with \(W\) a smooth
+compactly supported divergence-free field, the residue has rank
+exactly \(b_1(M')\). The restricted family has a simple pole.
+\end{theorem}
 
-Earlier results imply Theorem~\ref{th:main} qualitatively, even on all
-finite covers (Section~\ref{sec:jordan}). We obtain \eqref{eq:gain} by
-working on the thickened limit set and give a scalar proof of Theorem~\ref{th:orders}.
-We do not claim optimal powers of \(a\) or \(A\).
+One can still insist on linear fiber harmonics in the output test.
+For \(0<\delta<1\), if both fields are divergence-free the residue gives a form on
+first homology. We prove positivity on real homology for the long
+Schottky examples above and for all \(m\le2\)
+(Propositions~\ref{prop:period} and~\ref{prop:three}).
+No simplicity assertion is made on unrestricted inputs.
+
+\subsection{What enters the gain}
+
+The qualitative assertion of Theorem~\ref{th:main}, including the
+common gain on finite covers, follows from earlier results.
+Section~\ref{sec:jordan} explains this reduction and the precedent
+for the nonreal comparison. Our quantitative argument uses two
+different features of the two sides of the boundary integral.
+
+\paragraph{Why count splittings?}
+At distance \(\ell\) from the diagonal we pair radii \(r,t\) with
+\(rt\asymp h\ell^2\), compensating for the size of the mixed Hessian
+of \(2\log|x-y|\). Suppose a conditional average is nearly maximal
+at two outputs separated by a fixed fraction of \(r\).
+Then the summands must align at both outputs outside a set of small input mass.
+Reflecting the output chord singles out a direction at the input.
+Even after discarding the exceptional inputs, we find a chord with
+projection at least \(c_n at\) there. The resulting phase mismatch is
+of order at least \(a\). Its squared size times the available input
+mass fraction \(c_n A^{-2}a^\delta\) gives a loss of order
+\(A^{-2}a^{\delta+2}\) away from one small output ball.
+
+There is no prescribed pair of output balls. We partition using the
+probability proportional to the squared modulus of the final integral.
+The mass outside the heaviest child controls the local loss.
+If this mass were small too often, the entropy of the probability
+would be too small for the ball upper bound, unless the integral
+already had small norm. This is the content of
+\eqref{eq:budget}--\eqref{eq:entropy}. It gives
+Proposition~\ref{prop:cancel} even for an output measure with only
+an upper mass bound. Finally, spreading the input measure over
+ambient balls dominates rescaled area on the full neighborhood of
+\(\Lambda\). The cost of this last comparison occurs only once,
+outside the exponent.
 
 \paragraph{The four-point condition.}
 Dyatlov--Jin \cite[Theorem 2]{DJ} gave a quantitative improvement
 over pressure for surfaces. Backus--Leng--Tao
-\cite[Definition 1.2 and Theorem 1.4]{BLT} developed the
-higher-dimensional argument. Their nonorthogonality condition asks
-for a mixed four-point difference of absolute value at least
-\(c_N rt\) in each pair of balls of independently chosen radii \(r,t\).
-Their oscillatory integral theorem assumes doubling and this condition,
-without requiring that the supports span the ambient space. In their
-hyperbolic application, Zariski density supplies directional
-nonconcentration and hence the four points
-\cite[\S5.2, Proposition 5.3 and Corollary 5.4]{BLT}.
-They estimate the operator on an \(h\)-neighborhood and then pass
-to larger neighborhoods by covering. For a noncompact Zariski-dense
-quotient their Theorem 1.6 gives both a cutoff resolvent estimate and
-finiteness of poles in
-\(\ipart\lambda>\delta-n/2-\eps_0+\eta\) for each \(\eta>0\).
-Taking \(\eta=\eps_0/2\) leaves room for a closed edge with gain
-\(\eps_0/4\).
+\cite[Definition 1.2 and Theorem 1.4]{BLT} established a
+higher-dimensional oscillatory integral estimate under doubling and
+nonorthogonality. They require a mixed four-point difference of
+magnitude at least \(c_Nrt\) in each pair of balls of independently
+chosen radii \(r,t\). The supports need not span the ambient space.
+For their hyperbolic application, Zariski density supplies the
+directions \cite[\S5.2, Proposition 5.3 and Corollary 5.4]{BLT}.
+Their Theorem 1.6 gives a cutoff resolvent estimate and finiteness
+of poles for \(\ipart\lambda>\delta-n/2-\eps_0+\xi\) for each
+\(\xi>0\) on noncompact Zariski-dense quotients.
 
-In the notation of \cite[(1-5)--(1-6)]{BLT}, with \(d\) their integration
-dimension, the oscillatory integral exponent can be chosen to satisfy
+To compare the dependence on geometry, write \(D\) for the
+integration dimension in \cite[(1-5)--(1-6)]{BLT}. Their guarantee is
 \[
  \begin{aligned}
- L&=10^{14}d^3 c_N^{-3}\max\{1,\|\partial^2_{xy}\Phi\|_{C^1}^3\},\\
- \eps_0^{-1}&\le 6\cdot10^9 c_N^{-2}d^2
+ L&=10^{14}D^3 c_N^{-3}\max\{1,\|\partial^2_{xy}\Phi\|_{C^1}^3\},\\
+ \eps_0^{-1}&\le 6\cdot10^9 c_N^{-2}D^2
  (C_D(X)C_D(Y))^{4\lceil\log_2(20L^{5/3})\rceil}L^{2/3}\log L .
  \end{aligned}
 \]
-On a normalized patch with bounded derivatives, insert
-\(c_N\asymp_n a^2\) and the small-scale doubling bound
-\(C_D\le2^\delta A^2\) for the regular measure in \eqref{eq:ahl}.
-The resulting power of \(A\) grows with \(\log(1/a)\).
-This comparison concerns the displayed guarantee alone.
-Backus--Leng--Tao point out after (1-6) that using regularity directly
-should give polynomial dependence in their one-dimensional model.
-
-Pairing scales \(r_i r_j\asymp h\ell^2\) absorbs the \(\ell^{-2}\)
-size of the mixed Hessian at separation \(\ell\). The cutoff distance
-affects only the prefactor and starting levels. On the full
-\(C_1h^\rho\)-neighborhood, Lemma~\ref{lem:sep} gives phase separation
-\(c_1a^2\) and, by direct comparison with the parent, mass fraction
-\(c_2A^{-4}a^{2\delta}\). Squaring this fraction gives \(A^{-8}\)
-in \eqref{eq:gain}. The spacing of contractions costs one logarithm.
+For normalized patches with controlled derivatives, the four-point
+calculation in Section~\ref{sec:geom} allows \(c_N\asymp_n a^2\)
+at small scales. The centered-cube doubling constants from
+\eqref{eq:ahl} are \(O_n(A^2)\) in bounded-distortion charts.
+Substitution into this displayed guarantee gives a power of \(A\)
+growing with \(\log(1/a)\). Backus--Leng--Tao observe after (1-6)
+that using regularity directly should give polynomial dependence in
+their one-dimensional model. We do not claim sharp powers in
+\eqref{eq:gain}.
 
 \paragraph{Fourier decay and covers.}
 Baker--Khalil--Sahlsten \cite{BKS} obtain the generalized fractal
@@ -225,7 +288,9 @@ uncertainty exponent \(n/2-\delta+\epsilon\) and the corresponding
 essential gap for Zariski-dense groups with \(\delta\le n/2\).
 The Fourier decay rate persists at finite index. See Remark 1.10 and
 Corollary 1.22 on arXiv, corresponding to Remark 1.8 and Corollary 1.9
-in the authors' manuscript.
+in the authors' manuscript. Khalil had already stated the finite-cover
+consequence in \cite[Remark 1.2 and p.~3]{Kha}, now subsumed by
+\cite{BKS}.
 The gain depends on affine nonconcentration parameters \(C,\kappa\)
 of the Patterson--Sullivan measure, without a separate doubling constant.
 In a boundary chart at most a fraction \(Cu^\kappa\) of the mass of
@@ -307,7 +372,7 @@ edge give the nonreal assertion. Real scattering poles in the target
 region lie in a compact interval by nonnegativity of the Laplacian.
 
 \paragraph{The Jordan filtration.}
-Theorem~\ref{th:orders} follows from Hadfield's argument and
+The nonreal case of Theorem~\ref{th:orders} follows from Hadfield's argument and
 absolute convergence. On an oriented quotient put
 \(\lambda_0=z=s-n\) for nonreal \(s\) in \cite[Theorem 1, \S4.1, Proposition 10 and
 \S7]{Had}. The exceptional parameters are real. At each Jordan order,
@@ -336,7 +401,10 @@ isomorphism downstairs. This proves the comparison and transfers
 the qualitative scattering bound to nonreal flow poles. By unitarity
 the real flow poles in the target region lie in
 \([\delta-n-\eps_M,0]\). Section~\ref{sec:kernel}
-gives an alternative proof entirely with scalar kernels.
+gives the scalar proof and handles the real parameters in the theorem.
+For other treatments of exceptional parameters, see Guillarmou--Hilgert--Weich
+\cite[Theorem 1.2]{GHW} on convex cocompact surfaces and
+Arends--Hilgert \cite{AH} on compact rank-one locally symmetric spaces.
 
 \subsection{Other spectral bounds}
 
@@ -349,11 +417,17 @@ along unstable manifolds over the basic set and uniformly Lipschitz
 local stable holonomies. For \(0<\delta<n/2\) see the zeta and
 resolvent results of Guillarmou--Naud
 \cite[Theorem 2.5 and Corollary 2.6]{GN}.
-Bourgain--Dyatlov \cite[Theorems 1 and 2]{BD} proved a gap below
-the real frequency axis for every convex cocompact hyperbolic surface,
-including \(\delta>1/2\).
+For surfaces Bourgain--Dyatlov obtained a pressure gain depending
+only on \(\delta\) \cite[Theorem 1]{BD17} and a gap below the real
+frequency axis even for \(\delta>1/2\) \cite[Theorems 1 and 2]{BD}.
+When \(m=1\) and \(2/5<\delta<4/7\), compare the bounds of
+Cohen--Dyatlov \cite[Theorem 1.1]{CD} and Wu--Peng
+\cite[Theorem 1.1]{WP}. The latter gives finiteness on a surface for
+\(\rpart s>(7\delta+2)/12+\xi\) for each \(\xi>0\).
+The kernel lift above carries such surface estimates to quotients
+preserving a plane in higher dimensions, within the width-one region.
 
-For Zariski-dense groups, apply the Haar matrix coefficient estimate of
+For oriented Zariski-dense quotients, apply the Haar matrix coefficient estimate of
 Sarkar--Winter \cite[Theorem 1.2]{SW} to functions invariant under
 rotations of the normal frame. The Liouville correlation is then
 \(C(f,g)e^{(\delta-n)t}+O_{f,g}(e^{(\delta-n-\eta)t})\)
@@ -381,7 +455,8 @@ of the preceding reductions. Its spectral inputs are meromorphic
 continuation and the microlocal implication of Dyatlov--Zahl
 \cite[Theorem 3]{DZ}. Section~\ref{sec:degenerate} uses
 \cite[Theorem 1.2]{GN} for the obstruction to a dimension-only gain.
-No preprint result is required.
+For Theorem~\ref{th:resrank} we use freeness in the oriented case
+\cite[Theorem 1.1]{PS}. No preprint result is required.
 
 \section{Pressure and boundary geometry}\label{sec:geom}
 
@@ -441,7 +516,10 @@ constant in time and initially the identity. Nonnegativity of all four
 terms in \(-\langle x(T),x'(T)\rangle_L\) now implies
 \(|\xi_+-\xi'_+|=O(e^{-T})\). By \eqref{eq:ahl} at least \(c e^{\delta T}\)
 orbit balls are required for fixed sufficiently small tolerance.
-This proves \(h_{\rm top}(\varphi^1|_K)=\delta\). Adding the constant
+Uniform continuity of the flow on \([0,1]\times K\) converts closeness
+at integer times to closeness on the intervening intervals after
+reducing the tolerance. Thus \(h_{\rm top}(\varphi^1|_K)=\delta\).
+Adding the constant
 potential \(-n/2\) gives the pressure \(\delta-n/2\).
 
 \subsection{Directions in the smallest sphere}
@@ -515,7 +593,14 @@ there. The limit in this open ball lies in \(u_1=0\). Its image by \(g\)
 contradicts the first paragraph.
 \end{proof}
 
-\subsection{Choosing four points}
+The parameters \(a,\delta\) cannot vary independently. Each small
+ball of radius \(r\) centered on \(\Lambda\) contains two disjoint
+balls of radius \(ar/8\) with centers on \(\Lambda\), by \eqref{eq:spread}
+at radius \(r/2\). Iteration and the lower mass bound in \eqref{eq:ahl}
+give \(2(a/8)^\delta\le1\), hence
+\(\delta\ge\log 2/\log(8/a)\).
+
+\subsection{A prescribed output chord}
 
 For \(\Phi(x,y)=2\log|x-y|\), write
 \[
@@ -527,311 +612,541 @@ In ambient Euclidean coordinates,
  D_xD_y\Phi(u,v)=-\frac{2}{|u-v|^2}H_{u-v},\qquad
  H_b=I-2\frac{bb^{\tr}}{|b|^2}.
 \end{equation}
-Two arbitrarily chosen chords may be orthogonal after reflection.
-The useful feature of \(H_{u-v}\) is that it exchanges \(u,v\)
-and sends \(T_u S^m\) isometrically onto \(T_v S^m\). We can therefore
-choose the second chord after the first.
+For distinct \(u,v\in S^m\), the reflection exchanges \(u,v\)
+and maps \(T_uS^m\) isometrically onto \(T_vS^m\).
+We will need to choose a direction at \(v\) \emph{after} locating
+two points where an average is large.
 
-\begin{lemma}[Four-point estimate]\label{lem:four}
-Let \(u,v\in\Lambda\), \(\ell/2\le |u-v|\le2\ell\), \(0<\ell\le2\).
-Suppose \(0<r,t<r_*\) and \(\max(r,t)\le c_* a^2\ell\) with a
-sufficiently small dimensional \(c_*>0\). For \(x_i\in B(u,2r)\),
-\(y_i\in B(v,2t)\),
+\begin{lemma}\label{lem:four}
+Let \(u,v\in S^m\), \(\ell/2\le |u-v|\le2\ell\), \(0<\ell\le2\).
+For \(x_i\in B(u,2r)\), \(y_i\in B(v,2t)\) and
+\(r+t\le c\ell\),
 \begin{equation}\label{eq:fourup}
  |\Delta_4\Phi|\le C\ell^{-2}|x_0-x_1|\,|y_0-y_1|.
 \end{equation}
-One can choose centers \(x_0=u,\ y_0=v,\ x_1\in\Lambda\cap B(u,r/8)\),
-\(y_1\in\Lambda\cap B(v,t/8)\) so that
+Fix \(d_0=1/64\) and \(0<b\le1\). Suppose
+\[
+ |x_0-x_1|\ge d_0r,\qquad \dist(x_i,S^m)\le R,\qquad
+ (r+t)/\ell+R/r\le c b .
+\]
+There is a unit \(e\in T_v S^m\) such that whenever
+\(\zeta_i\in B(v,t/8)\cap S^m\) satisfy
+\(|e\cdot(\zeta_1-\zeta_0)|\ge bt\), we have
 \begin{equation}\label{eq:fourlow}
- |\Delta_4\Phi|\ge c a^2rt/\ell^2
+ |\Delta_4\Phi|\ge c' b rt/\ell^2
+ \quad\text{for all } |y_i-\zeta_i|\le c b t .
 \end{equation}
-persists under independent displacements in \(S^n\) of size at most
-\(br\) and \(bt\) on the respective sides, where \(b=c' a^2\).
-The two balls on each side are disjoint. The constants \(C,c,c'>0\)
-depend only on \(n\).
+Here and below unspecified small and large constants in the geometric
+estimates depend only on \(n\).
 \end{lemma}
 
 \begin{proof}
-Integrate \eqref{eq:reflection} on the two straight segments to get
-\eqref{eq:fourup}. Apply Lemma~\ref{lem:spread} at radius \(r/8\) in
-any unit tangent direction at \(u\). The tangent projection \(p\) of
-\(x_1-u\) has length at least \(ar/8\). At \(v\) apply the lemma
-in the direction \(H_{u-v}p/|p|\) at radius \(t/8\). If \(q\) is the
-second tangent projection, the resulting main term has magnitude
-\[
- \frac{2}{|u-v|^2}|q\cdot H_{u-v}p|
- \ \ge\ \frac{a^2rt}{128\ell^2}.
-\]
-The radial components have lengths at most \(r^2/128,t^2/128\).
-On the segments the mixed derivative varies by \(O((r+t)\ell^{-3})\).
-Since \(\ell\le2\), the total error is \(O((r+t)rt/\ell^3)\).
-Choose \(c_*\) small enough to absorb this error. Moving any one point
-changes the difference by at most \(C b rt/\ell^2\), by
-\eqref{eq:fourup} applied with that displacement as one chord.
-Taking \(c'\) small proves persistence and disjointness, since the two
-original separations are at least \(ar/8\) and \(at/8\).
+Integrate \eqref{eq:reflection} over the two straight segments.
+This gives \eqref{eq:fourup}, with an error of at most
+\(C(r+t)rt/\ell^3\) if we freeze the matrix at \((u,v)\).
+Write \(p\) for the projection of \(x_1-x_0\) onto \(T_u S^m\).
+Its discarded part is \(O(R+r^2)\), by projecting first to the
+linear span of \(S^m\) and using \(u\cdot(x_i-u)=-|x_i-u|^2/2\).
+Thus \(|p|\ge d_0r/2\). Take \(e=H_{u-v}p/|p|\).
+The frozen expression with chords \(p,\zeta_1-\zeta_0\) has magnitude
+at least \(d_0 b rt/(4\ell^2)\). Replacing these chords by the actual
+ones costs at most \(C(R/r+r+cb)rt/\ell^2\).
+Since \(\ell\le2\), reducing \(c\) proves the claim.
 \end{proof}
 
-\section{Complementary scales and cancellation}\label{sec:cancel}
+For comparison, with \(u,v\in\Lambda\) one can prescribe four small
+balls in advance. Take \(x_0=u,y_0=v\) and use \eqref{eq:spread} at
+radius \(r/8\) to get a projected chord of length at least \(ar/8\).
+The reflected direction gives a projection at least \(at/8\) at \(v\).
+The same computation for \(r,t<r_*\), \(r+t\le c a^2\ell\) gives a
+lower bound \(c'a^2rt/\ell^2\), stable under displacements of size
+\(c''a^2r,c''a^2t\) by \eqref{eq:fourup}. The balls on each side are
+disjoint. Allowing the output chord to vary will save both a factor of
+\(a\) in phase separation and a small-ball estimate.
 
-Write \(\sigma_n\) for area measure on \(S^n\). Fix \(C_1>0\),
-\(3/4\le\rho<1\) and \(0<h<1\). Define
-\begin{equation}\label{eq:tube}
- R=C_1h^\rho,\qquad E=\{x\in S^n:\dist(x,\Lambda)\le R\},
- \qquad \dd\nu=R^{\delta-n}\ind_E\dd\sigma_n .
+\section{One-sided cancellation}\label{sec:cancel}
+
+We separate the assumptions on the two measures. The input must
+supply chords in any specified tangent direction. On the output side
+it suffices that small balls have small mass.
+
+Let \(\mu\) be a probability with compact support \(Y\subset S^m\).
+Suppose there are \(0<b,p\le1\) such that for every \(v\in Y\), unit
+\(e\in T_vS^m\), \(\lambda'\in\RR\) and \(0<t<r_*\),
+\begin{equation}\label{eq:slab}
+ \mu\{\zeta\in B(v,t/8):|e\cdot\zeta-\lambda'|\ge bt\}
+ \ \ge\ p\,\mu(B(v,3t)).
 \end{equation}
-Here \(R\) without an argument is a radius. Rescaling area in this
-way gives mass comparable to one while allowing the oscillatory
-integral to act on the entire neighborhood.
+For \(R=C_1h^\rho\), let \(\pi_h\) be any probability on pairs
+\((\zeta,y)\in Y\times S^n\) with first marginal \(\mu\) and
+\(|\zeta-y|\le2R\) almost surely. Write \(\mu_h\) for its second
+marginal. Let \(\omega_h\) be a measure of mass at most one on
+the closed \(R\)-neighborhood of \(S^m\) such that for some
+\(0<\sigma\le n\) and \(C_0\ge1\),
+\begin{equation}\label{eq:frost}
+ \omega_h(B(x,r))\le C_0 r^\sigma
+ \qquad(x\in S^n,\ R\le r\le1).
+\end{equation}
 
-\begin{proposition}\label{prop:cancel}
-There is \(\alpha>0\), independent of \(C_1,\rho\) and of the smooth
-cutoff \(\chi\) supported off the diagonal of \(S^n\times S^n\), such that
+Let \(\sigma\le d_+\le n\) be such that the support of \(\omega_h\)
+can be covered by \(C_0 r^{-d_+}\) balls of radius \(r\)
+for \(R\le r\le1\). One can always use \(d_+=\max(m,\sigma)\),
+enlarging \(C_0\) by a dimensional factor. Indeed, cover the great
+sphere at scale \(r\) and then each resulting ball of radius \(2r\)
+by a bounded number of balls of radius \(r\).
+
+\begin{proposition}[One-sided uncertainty estimate]\label{prop:cancel}
+Suppose \(C_1>0,\ 0<\rho\le1\) and
+\[
+ g=\rho\sigma-(1-\rho)d_+>0,\qquad u_*=\frac{g}{2\rho-1}.
+\]
+For every smooth \(\chi\) supported off the diagonal,
 \begin{equation}\label{eq:cancel}
- \left\|\int_E e^{\ii\Phi(x,y)/h}\chi(x,y) f(y)\dd\nu(y)
- \right\|_{L^2(E,\nu)}
- \le C_{\chi,C_1} h^\alpha\|f\|_{L^2(E,\nu)} .
+ \left\|\int e^{\ii\Phi(x,y)/h}\chi(x,y) f(y)\dd\mu_h(y)
+ \right\|_{L^2(\omega_h)}
+ \le C h^\alpha\|f\|_{L^2(\mu_h)},\qquad 0<h<1,
 \end{equation}
-The constant and the threshold for small \(h\) may depend on \(M\).
+where one can take
+\begin{equation}\label{eq:alpha}
+ \alpha=c_n\,\frac{g}{\log(\mathrm e n/u_*)}
+                  \frac{p b^2}{\log(\mathrm e/b)} .
+\end{equation}
+The prefactor may depend on \(n,C_0,C_1,\chi,r_*,p,b\) and a
+positive lower bound for \(g\), uniformly over the measures.
+In particular, if \(d_+=\sigma\), every \(\rho>1/2\) up to one
+is allowed and \(u_*=\sigma\).
 \end{proposition}
 
-The proof pairs a fine partition in one variable with a coarse
-partition in the other. As the output partition is refined, the input
-partition is coarsened. At every step we keep the original phase
-and subtract only its value at one representative input. This makes
-the averaging identity exact.
+The key is to build the output partition using the mass of the
+\emph{result} of integration. If this mass is large, the ball bound
+forces many splittings. On each split, all points where the local
+average is nearly maximal must fit into a single small ball. These two
+facts are quantified separately below.
 
-\subsection{Cells and their masses}
+\subsection{Complementary scales}
 
-For \(u\in\Lambda\) and \(10R\le r\le1/4\),
-\begin{equation}\label{eq:mass}
- c A^{-2}r^\delta\le\nu(B(u,r))\le C A^2 r^\delta,
- \qquad \nu(E)\asymp 1 .
-\end{equation}
-Here and in the cell estimates \(c,C>0\) are dimensional, and
-\(\asymp\) allows dependence on the fixed geometry.
-For the upper bound take a maximal \(R\)-separated set in
-\(\Lambda\cap B(u,2r)\). Its disjoint \(R/3\)-balls and
-\eqref{eq:ahl} give at most \(C A^2(r/R)^\delta\) centers.
-Their \(2R\)-balls cover \(E\cap B(u,r)\). For the lower bound,
-a maximal \(R\)-separated set in \(\Lambda\cap B(u,r/2)\) has at
-least \(c A^{-2}(r/R)^\delta\) centers by the covering property.
-Its disjoint \(R/3\)-balls lie in \(E\cap B(u,r)\), each of area
-comparable to \(R^n\). Multiply by \(R^{\delta-n}\). A fixed cover
-gives the total mass estimate.
-
-Set \(S=16\), \(r_i=r_0 S^{-i}\), and let \(L\) be the last index
-with \(r_L\ge100R\). Take \(r_0<\min(r_*,1/16)\), to be reduced
-according to the distance of \(\operatorname{supp}\chi\) from the
-diagonal. At each level \(0\le i\le L\) choose a maximal
-\(r_i\)-separated net in \(\Lambda\). Attach each center to its
-nearest center one level up. Assign points of \(E\) to the nearest
-terminal centers and then to their ancestors, using fixed orderings
-to break ties. Every resulting measurable cell \(I\) of center \(u\)
-at level \(i\) satisfies
+Set \(S=16,\ r_i=r_0 S^{-i}\), with \(0<r_0<\min(r_*,1/16)\).
+For the input, partition the first coordinate \(\zeta\) by nets down
+to the last level \(L\) with \(r_L\ge100R\). At each level take a
+maximal \(r_i\)-separated net in \(Y\). Attach each center to a
+nearest center one level up. Assign \(\zeta\) to a nearest terminal
+center and then to its ancestors, using fixed orderings to break ties.
+An input cell \(J\) at level \(j\) with center \(v\) satisfies
 \begin{equation}\label{eq:cells}
- E\cap B(u,r_i/4)\subset I\subset E\cap B(u,2r_i),\qquad
- c A^{-2} r_i^\delta\le\nu(I)\le C A^2 r_i^\delta .
+ Y\cap B(v,r_j/4)\subset J\subset Y\cap B(v,2r_j).
 \end{equation}
-Indeed the terminal error is at most \(r_L+R\) and the successive
-center errors sum geometrically. A point of \(E\) within \(r_i/4\)
-of \(u\) has its level \(i+1\) center within
-\(r_i/4+2r_{i+1}<r_i/2\) of \(u\), forcing the parent. At the last
-level separation suffices. Use \eqref{eq:mass} for the mass bounds.
+Indeed, the successive errors sum to at most \(S r_j/(S-1)\).
+For a point within \(r_j/4\) of \(v\), the next center lies within
+\(r_j/4+2r_{j+1}<r_j/2\) of \(v\), forcing the parent. At the last
+level use separation directly. In particular all input cells have
+positive mass.
 
-\subsection{A fixed phase separation at each pair of levels}
+Cover \(S^m\) by finitely many balls of radius \(r_0/4\) centered on it.
+Assign the output points to the corresponding balls of radius \(r_0/2\)
+for small \(h\), breaking ties in order. Work on an output piece and an
+input root meeting the support of \(\chi\) in the actual variables
+\(x,y\). Write \(\ell\) for the distance of their centers. For a nonzero
+cutoff, choose \(r_0\) sufficiently small in terms of its separation
+from the diagonal and \(b\). Then \(r_0\le c b\ell\), and the distance
+between any two points of \(S^m\) within \(3r_0\) of their respective
+centers is in \([\ell/2,2\ell]\). We estimate the kernel without the
+cutoff on this pair. Normalize \(\pi_h\) on the input root to a
+probability \(\pi\), keeping the output measure restricted but
+unnormalized. We allow an arbitrary input \(f(\zeta,y)\) in \(L^2(\pi)\).
 
-Keep a pair of level zero cells whose product meets the support of
-\(\chi\) and denote their center distance by \(\ell\). For a nonzero
-cutoff we may take \(r_0\) so small that the centers \(u,v\) of every
-descendant pair satisfy \(\ell/2\le |u-v|\le2\ell\) and
-\(r_0\le c_*a^2\ell\). This choice affects the number of root pairs
-and the starting scale. It will not affect \(\alpha\).
-
-Set \(\phi=\Phi/h\). For a small dimensional constant \(w>0\), take
-the integer \(N\) determined by
+Write \(\phi=\Phi/h\). For small dimensional \(w>0\) take \(N\) with
 \begin{equation}\label{eq:N}
  \frac{w}{S}<\frac{r_0^2 S^{-N}}{h\ell^2}\le w .
 \end{equation}
-We pair cells \(I,J\) at levels \(i,j\) satisfying
+Pair output level \(i\) with input level \(j=N-i\), for
 \[
- i+j=N,\qquad \lceil N/3\rceil\le i\le\lfloor 2N/3\rfloor .
+ i_0=\lceil(1-\rho+\lambda_*)N\rceil\le i\le
+ i_1=\lfloor(\rho-\lambda_*)N\rfloor,\qquad
+ \lambda_*=\frac{g}{4(d_++\sigma)} .
 \]
-Indeed \(N=\log_S(1/h)+O_\chi(1)\) and
-\(L=\rho\log_S(1/h)+O_{\chi,C_1}(1)\), so that
-\(L-2N/3\to\infty\) uniformly for \(\rho\ge3/4\). Any fixed number
-of further subdivisions used below is available for small \(h\).
-For \(x_0,x_1\in I\), \(y_0,y_1\in J\), \eqref{eq:fourup} gives
+Here \(g>0\) implies \(\rho>1/2\), and \(0<u_*\le\sigma\).
+We trim both ends to stay above the perturbation scale.
+Since \(N=\log_S(1/h)+O(1)\), \(L=\rho\log_S(1/h)+O(1)\),
+the differences \(L-i,L-j\) tend uniformly to infinity. In particular
+\(R/r_i,R/r_j=o(1)\). All fixed extra depths below are available.
+
+Each output cell \(I\) will have diameter at most \(r_i\).
+Choose \(u\in S^m\) within \(R\) of one of its points.
+For an input cell \(J\) of center \(v\) at the paired level,
+the associated \(y\)'s and all descendant centers lie in
+\(B(v,2r_j)\) by the geometric sum above. By \eqref{eq:fourup},
 \begin{equation}\label{eq:phivar}
  |\Delta_4\phi|\le Dw\frac{|x_0-x_1|}{r_i}
                        \frac{|y_0-y_1|}{r_j}
 \end{equation}
-with \(D\) dimensional. Fix \(w\) so that \(16Dw\le1/2\).
+for \(x_0,x_1\in I\) and \(y_0,y_1\) in this ball.
+Take \(16Dw\le1/2\), with \(D\) dimensional.
 
-\begin{lemma}\label{lem:sep}
-There exist \(0<p_0,\theta\le1\) and a fixed integer \(l\ge1\)
-such that every paired product has disjoint descendants \(I^0,I^1\)
-of \(I\) and \(J^0,J^1\) of \(J\), all \(l\) levels down, with
-mass fractions at least \(p_0\) in their respective parents and
+\begin{lemma}[Separation after discarding inputs]\label{lem:sep}
+Let \(x_0,x_1\in I\) have distance at least \(d_0r_i\). Discard
+any subset of conditional probability less than \(p\) over \(J\).
+Among the remaining pairs one can choose two for which
 \begin{equation}\label{eq:sep}
- |1-e^{\ii\Delta_4\phi}|\ge\theta
- \quad\text{whenever }x_a\in I^a,\ y_b\in J^b\quad(a,b\in\{0,1\}).
+ |1-e^{\ii\Delta_4\phi}|\ge\theta,\qquad \theta=c_1 b,\quad 0<c_1\le1 .
 \end{equation}
-One can take \(\theta=c_1 a^2\) and \(p_0=c_2 A^{-4}a^{2\delta}\)
-with dimensional \(c_1,c_2>0\).
+The two \(y\) variables here may also be replaced by the centers of
+their input cells \(k\) levels below \(J\) if \(j+k\le L\)
+and \(S^{-k}\le c_2 b\).
 \end{lemma}
 \begin{proof}
-Use Lemma~\ref{lem:four} at \(r_i,r_j\). Its four centers belong to
-the parents by \eqref{eq:cells}. Choose the least \(l\ge1\) with
-\(4 S^{-l}<b\). The cells containing the centers then lie in the
-allowed balls. By \eqref{eq:fourlow}, \eqref{eq:N} and
-\eqref{eq:phivar}, throughout the four cells
-\[
- c a^2 w/S\le|\Delta_4\phi|\le 1/2 .
-\]
-This proves the stated separation on the unit circle. Each mass
-fraction is at least \(c A^{-4} S^{-l\delta}\) by \eqref{eq:cells}.
-Since \(S^{-l}\ge b/(4S)\), \(b=c'a^2\) and \(\delta\le n\), this
-gives the asserted choice of \(p_0\).
+Use the direction in Lemma~\ref{lem:four}. By \eqref{eq:cells} and
+\eqref{eq:slab} a pair with first coordinate
+\(\zeta_0\in B(v,r_j/8)\) survives. Now apply \eqref{eq:slab} with
+\(\lambda'=e\cdot\zeta_0\) to find a surviving second pair with
+\(|e\cdot(\zeta_1-\zeta_0)|\ge b r_j\). Indeed the eligible mass in
+each application is at least \(p\mu(J)\) before normalization.
+The displacements from the first coordinates are at most \(2R\) or
+\(2S^{-k}r_j\), respectively. For small \(c_2,h\), \eqref{eq:fourlow},
+\eqref{eq:N} and \eqref{eq:phivar} give
+\(c' b w/S\le|\Delta_4\phi|\le1/2\). This proves \eqref{eq:sep}.
 \end{proof}
 
-\subsection{One contraction}
+\subsection{Concentration of near-maximal values}
 
-We specialize the weighted averaging argument of
-\cite[\S7.2, (33)--(36)]{PWd}. The representative phase, conditional
-average with a pointwise first step, and simultaneous choice of two
-inputs by squared deviations at two outputs are the same as there.
-Here Lemma~\ref{lem:sep} supplies separation on every paired product,
-so there is no need to count a subset of successful steps. A scaled
-Lipschitz seminorm controls oscillation and lets us retain the explicit
-mass fraction \(p_0\) throughout. Related complementary partitions
-occur in \cite{PWc,PWe}. We include the argument.
+We use the representative phases and conditional averages of
+\cite[\S7.2, (33)--(36)]{PWd}. Related complementary partitions
+occur in \cite{PWc,PWe}. Here the two inputs will be chosen after
+the exceptional set has been removed. We track the norm defect
+as well as the phase errors, so the stride will be independent of \(p\).
 
-Normalize \(\nu\) on the two root cells to probability measures
-\(\mu_x,\mu_y\). Select indices \(i=\lceil N/3\rceil+mk\) for
-integers \(m\ge0\) in the allowed range, with \(j=N-i\). The stride
-\(k\ge l\) will be fixed below. For each input cell \(J\) fix
-\(y_J\in J\) and put
-\[
- F_J(x)=\frac{1}{\mu_y(J)}
-    \int_J e^{\ii(\phi(x,y)-\phi(x,y_J))} f(y)\dd\mu_y(y).
-\]
-Except at the first step, the input cells \(K\) of the preceding
-step are \(k\) levels below \(J\). Writing \(\EE_{K\mid J}\) for the
-average with weights \(\mu_y(K)/\mu_y(J)\), we have
-\begin{equation}\label{eq:avg}
- F_J(x)=\EE_{K\mid J}\,
-     e^{\ii(\phi(x,y_K)-\phi(x,y_J))}F_K(x).
+Set
+\begin{equation}\label{eq:stride}
+ \eta=\theta/128,\qquad \tau=p\theta^2/2048.
 \end{equation}
-At the first step this means integration against the conditional
-probability on \(J\), with \(y_K=y\) and \(F_K(x)=f(y)\).
-For a level \(i\) cell write
+Take the least \(k\ge2\) satisfying \(S^{-k}\le c_2 b\) and
+\(S^{-k}(1+4Dw/\eta)\le1/2\). Thus \(k\le C_n\log(\mathrm e/b)\).
+Use the indices in any one residue class modulo \(k\) between
+\(i_0\) and \(i_1\). For the center \(v_J\) of \(J\) put
+\[
+ F_J(x)=\frac1{\pi(J)}
+ \int_{\zeta\in J} e^{\ii(\phi(x,y)-\phi(x,v_J))} f(\zeta,y)\dd\pi(\zeta,y).
+\]
+Here \(\pi(J)\) denotes the mass over \(J\).
+Except at the first step, let \(K\) run over input cells \(k\)
+levels below \(J\), with probabilities \(\pi(K)/\pi(J)\). Then
+\begin{equation}\label{eq:avg}
+ F_J(x)=\EE_{K\mid J}G_K(x),\qquad
+ G_K(x)=e^{\ii(\phi(x,v_K)-\phi(x,v_J))}F_K(x).
+\end{equation}
+At the first step take the conditional integral over pairs in \(J\),
+with \(v_K=y,\ F_K(x)=f(\zeta,y)\).
+For a cell \(I\) at level \(i\) use
 \[
  B_I(F)=\max\left(\sup_I |F|,\ \eta^{-1} r_i\Lip_I F\right),
- \qquad \Lip_I F=\sup_{x\ne x'\in I}
-              \frac{|F(x)-F(x')|}{|x-x'|}.
+ \qquad \Lip_I F=\sup_{x\ne x'\in I}\frac{|F(x)-F(x')|}{|x-x'|},
 \]
-For constant functions the second term vanishes.
+with zero seminorm on a singleton.
 
 \begin{lemma}\label{lem:contract}
-Set
-\[
- \eta=\frac{\theta\sqrt{p_0}}{128},\qquad
- \tau=\frac{p_0\theta^2}{2048},\qquad
- k=\min\{j'\ge l:S^{-j'}(1+4Dw/\eta)\le1/2,\ j'\in\mathbb N\}.
-\]
-If \(I'\) runs over the descendants \(k\) levels below \(I\), then
-\begin{equation}\label{eq:loss}
- \sum_{I'}\frac{\mu_x(I')}{\mu_x(I)} B_{I'}(F_J)^2
- \le (1-p_0\tau)\,\EE_{K\mid J} B_I(F_K)^2 .
-\end{equation}
+Normalize \(\EE_{K\mid J}B_I(F_K)^2=1\).
+Then \(\sup_I|F_J|\le1\), and on any descendant at depth \(k\)
+the Lipschitz part of its norm is at most \(1/2\).
+The set where \(|F_J|>1-\tau\) in \(I\) has diameter at most \(d_0r_i\).
 \end{lemma}
-
 \begin{proof}
-Normalize the expectation on the right to one, the zero case being
-immediate. Write \(G_K(x)\) for the summand in \eqref{eq:avg}.
-Cauchy--Schwarz gives \(\sup_I |F_J|\le1\).
-The phase difference defining \(G_K\) has Lipschitz constant at most
-\(4Dw/r_i\) by \eqref{eq:phivar}, since \(y_K,y_J\in J\). Thus
-\[
- r_i\Lip_I F_J\le(\eta+4Dw)\,\EE_{K\mid J}B_I(F_K)\le\eta+4Dw.
-\]
-On every \(I'\) the Lipschitz part of the norm is at most \(1/2\).
+Cauchy--Schwarz gives the supremum bound. By \eqref{eq:phivar},
+\(r_i\Lip_I F_J\le(\eta+4Dw)\EE_{K\mid J}B_I(F_K)\le\eta+4Dw\).
+The choice of \(k\) gives the asserted Lipschitz bound.
 
-Suppose that for both \(a=0,1\) there is a point \(x_a\in I^a\)
-with \(|F_J(x_a)|>1-\tau\). Put \(v_a=F_J(x_a)/|F_J(x_a)|\).
-Since \(\EE_{K\mid J}|G_K(x_a)|^2\le1\), expansion of the square gives
+Suppose two such points \(x_0,x_1\) are separated by at least
+\(d_0r_i\). Put \(v_a'=F_J(x_a)/|F_J(x_a)|\). Expanding squares gives
 \begin{equation}\label{eq:variance}
- \EE_{K\mid J}|G_K(x_a)-v_a|^2\le 2\tau .
+ \EE_{K\mid J}|G_K(x_a)-v_a'|^2\le 2\tau,\qquad
+ \EE_{K\mid J}(B_I(F_K)-1)^2\le 2\tau .
 \end{equation}
-In each \(J^b\) we can find an input \(K_b\) for which both errors
-are at most \(e_*=\sqrt{8\tau/p_0}\) and
-\(B_I(F_{K_b})\le2/\sqrt{p_0}\). Indeed the union of the two error
-exceptions has conditional mass at most \(4\tau/e_*^2=p_0/2\).
-The norm exception has mass at most \(p_0/4\). Each \(J^b\) has
-mass fraction at least \(p_0\), and is a union of input cells because
-\(k\ge l\). The same argument chooses a point at the first step.
-
-By the Lipschitz bound in \(B_I\) and \eqref{eq:cells},
+For the second inequality use
+\(\EE_{K\mid J}B_I(F_K)\ge |F_J(x_0)|\).
+Discard the inputs where either phase comparison has error
+larger than \(e_*=\theta/16\), or \(B_I(F_K)>2\).
+The discarded probability is at most \(4\tau/e_*^2+2\tau<p\).
+For each surviving input, \(|F_K(x_1)-F_K(x_0)|\le2\eta\).
+Writing \(\psi_K(x)=\phi(x,v_K)-\phi(x,v_J)\), we obtain
 \[
- |F_{K_b}(x_1)-F_{K_b}(x_0)|\le 8\eta/\sqrt{p_0}.
+ |v_1'-e^{\ii(\psi_K(x_1)-\psi_K(x_0))}v_0'|\le 2e_*+2\eta .
 \]
-For \(\psi_b(x)=\phi(x,y_{K_b})-\phi(x,y_J)\) the triangle inequality
-now gives
-\[
- |v_1-e^{\ii(\psi_b(x_1)-\psi_b(x_0))}v_0|
- \le 2 e_*+8\eta/\sqrt{p_0}.
-\]
-Subtract the estimates for \(b=0,1\). The reference column \(y_J\)
-cancels and we obtain
-\[
- |1-e^{\ii\Delta_4\phi}|\le 4e_*+16\eta/\sqrt{p_0}
-   =3\theta/8 ,
-\]
-contrary to \eqref{eq:sep}. Thus on one entire \(I^a\) the supremum
-is at most \(1-\tau\). Its descendants have norm at most \(1-\tau\)
-since \(1/2\le1-\tau\). Elsewhere the norm is at most one. The weighted
-sum of squares is bounded by
-\(1-p_0+p_0(1-\tau)^2\le1-p_0\tau\).
+Apply this to the two choices given by Lemma~\ref{lem:sep}.
+The reference phase cancels, giving
+\(|1-e^{\ii\Delta_4\phi}|\le4e_*+4\eta=9\theta/32<\theta\),
+a contradiction.
 \end{proof}
 
-\subsection{Iteration}
+\subsection{The distribution of output energy}
+
+Keep the root pair fixed and normalize \(\|f\|_{L^2(\pi)}=1\).
+Write
+\[
+ F(x)=\int e^{\ii\phi(x,y)}f(\zeta,y)\dd\pi(\zeta,y),
+ \qquad Z=\int |F|^2\dd\omega_h
+\]
+on the output piece. We may assume \(Z>0\), and \(|F|\le1\).
+Use the probability \(\dd P=Z^{-1}|F|^2\dd\omega_h\).
+
+At level \(i_0\) partition the output piece on the support into at
+most \(C r_{i_0}^{-d_+}\) cells of diameter at most \(r_{i_0}\),
+using the covering bound at \(r_{i_0}/4\) and assigning overlaps
+in order. From now on split each cell
+\(I\) of positive \(P\)-mass as follows. Take as one child the
+intersection with a closed ball of radius \(r_i/(2S)\) maximizing
+this mass. A maximum exists by compactness and upper semicontinuity.
+Partition the remainder by a grid into sets of diameter at most
+\(r_{i+1}\). There are at most \(B=B(n)\) children in all. Continue
+through level \(i_1+k\), ignoring cells of zero \(P\)-mass. Write
+\[
+ q_I=1-\max_{I''\ {\rm child\ of}\ I}P(I''\mid I),\qquad
+ q_i(x)=q_{I_i(x)}
+\]
+where \(I_i(x)\) is the cell containing \(x\).
+
+\begin{lemma}[Loss at a split]\label{lem:split}
+For \(I'\) ranging over descendants \(k\) levels below \(I\),
+\begin{equation}\label{eq:loss}
+ \sum_{I'}P(I'\mid I) B_{I'}(F_J)^2
+ \le (1-\tau q_I)\,\EE_{K\mid J}B_I(F_K)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize as in Lemma~\ref{lem:contract}, the zero case being immediate.
+If any \(I'\) meets the near-maximal set, the union of all such \(I'\)
+lies in a ball centered at one of those near-maximal points of radius
+\((d_0+S^{-k})r_i\le r_i/(2S)\).
+By construction its conditional mass is at most \(1-q_I\).
+On the remaining descendants the norm is at most \(1-\tau\), and
+everywhere it is at most one. Use \(1-(1-\tau)^2\ge\tau\).
+\end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:cancel}]
-Multiply \eqref{eq:loss} by \(\mu_x(I)\mu_y(J)\) and sum over
-\(I,J\) at the selected levels. The resulting left side is
+For one residue class \(\mathcal I\), multiply \eqref{eq:loss} by
+\(P(I)\pi(J)\) and by the weight
 \[
- \mathcal E_i=
- \sum_{\substack{I'\ {\rm at}\ i+k\\J\ {\rm at}\ N-i}}
- \mu_x(I')\mu_y(J) B_{I'}(F_J)^2 .
+ W_i(x)=\exp\left(\tau\sum_{\substack{a\in\mathcal I\\a\le i}}q_a(x)\right),
 \]
-The right side is \((1-p_0\tau)\mathcal E_{i-k}\), since the preceding
-output level after subdivision is \(i\) and the preceding input level
-is \(N-i+k\). In the first step the initial energy is
-\(\|f\|_{L^2(\mu_y)}^2\). At the last step, summing
-\(e^{\ii\phi(x,y_J)}F_J(x)\) with weights \(\mu_y(J)\) reconstructs
-the integral over the input root. Cauchy--Schwarz in this sum bounds
-the squared output norm by the last energy. There are
-\(N/(3k)+O(1)\) steps. Taking square roots gives a bound
-\(C_\chi h^\alpha\) on the operator norm for the two probabilities,
-where
-\begin{equation}\label{eq:alpha}
- \alpha=\frac{-\log(1-p_0\tau)}{6k\log S}>0 .
+constant on \(I\). Since \(e^{\tau q_I}(1-\tau q_I)\le1\),
+summing gives a nonincreasing sequence of energies
+\[
+ \sum_{\substack{I'\ {\rm at}\ i+k\\ J\ {\rm at}\ N-i}}
+ P(I')\pi(J)W_i|_{I'}\, B_{I'}(F_J)^2.
+\]
+Indeed the preceding output level after subdivision is \(i\), and
+its input level is \(N-i+k\). The initial energy is one by the
+pointwise first step. At the last step,
+\(F(x)=\sum_J\pi(J)e^{\ii\phi(x,v_J)}F_J(x)\). Thus
+\[
+ \int |F|^2 \exp\left(\tau\sum_{i\in\mathcal I} q_i\right)\dd P\le1 .
+\]
+Jensen's inequality for the logarithm and
+\(\int\log |F|^2\dd P\ge\log Z\) give, on averaging over the \(k\)
+residue classes,
+\begin{equation}\label{eq:budget}
+ -\log Z\ \ge\ \frac{\tau}{k}\sum_{i=i_0}^{i_1}\int q_i\dd P .
 \end{equation}
+The second Jensen bound follows by applying convexity of \(t\log t\)
+to \(|F|^2/Z\) against \(\omega_h\), whose mass is at most one.
+Crucially, the final \(F\), hence also the partition and \(P\), is
+the same for every choice of levels.
 
-Passing to the original measures multiplies this bound by the square
-root of the product of the root masses, bounded by \eqref{eq:mass}.
-To insert \(\chi\), extend it smoothly with compact support in the two
-ambient Euclidean variables, using radial projection in annuli about
-the spheres. A Fourier series on a larger box expresses the restriction
-as a sum of products of unimodular factors in \(x\) and \(y\), with
-absolutely summable coefficients. Multiplication by each factor
-preserves the appropriate norm. Sum over the finitely many root pairs.
-On the remaining compact range of \(h\) the claimed bound follows
-by increasing the constant.
+Let \(H_i=-\sum_I P(I)\log P(I)\) at level \(i\), with \(0\log0=0\).
+By \eqref{eq:frost} and \(|F|\le1\), each final cell at \(i_1+1\)
+has mass at most \(C r_{i_1+1}^{\sigma}/Z\). At the starting level
+entropy is at most the logarithm of the number of cells. Hence
+\begin{equation}\label{eq:entropy}
+ H_{i_1+1}-H_{i_0}\ge (3gN/4)\log S+\log Z-O(1).
+\end{equation}
+Indeed \(\sigma(i_1+1)-d_+i_0\ge
+(g-(\sigma+d_+)\lambda_*)N-d_+\).
+
+Put \(T=i_1-i_0+1\) and \(Q=T^{-1}\sum_{i=i_0}^{i_1}\int q_i\dd P\).
+At each split one child has probability \(1-q_I\), and spreading
+the remaining probability equally maximizes entropy. Thus the
+conditional entropy is at most \(q_I\log(\mathrm e B/q_I)\).
+Expanding the entropy difference as a sum of conditional entropies
+and using concavity gives
+\[
+ H_{i_1+1}-H_{i_0}\le T Q\log(\mathrm e B/Q).
+\]
+Since \(2\lambda_*\le (2\rho-1)/4\), we have
+\((2\rho-1)N/2\le T\le 2(2\rho-1)N\) for large \(N\).
+Unless \(-\log Z\ge(gN/4)\log S\), the two entropy bounds yield
+\(Q\log(\mathrm e B/Q)\ge u_*(\log S)/5\) for large \(N\).
+Thus \(Q\ge c_n u_*/\log(\mathrm e n/u_*)\). Indeed, inserting
+this last expression with \(c_n\) small into the increasing function
+\(q\log(\mathrm e B/q)\) gives less than \(u_*(\log S)/6\),
+uniformly for \(0<u_*\le n\). Now \eqref{eq:budget}, \eqref{eq:stride}
+and \(k\le C_n\log(\mathrm e/b)\) give
+\(Z^{1/2}\le C h^\alpha\) with \eqref{eq:alpha} in either case.
+
+Undoing normalization costs the square root of the input root mass,
+at most one, relative to the original input norm. Take \(f\) depending
+only on \(y\). To insert \(\chi\), extend it smoothly with compact
+support in the two ambient variables by radial projection in annuli.
+A Fourier series on a larger box expresses its restriction as a sum
+of products of unimodular factors with absolutely summable coefficients.
+Multiplication by each factor preserves the corresponding norm.
+Sum over the finitely many root pairs. On the remaining compact range
+of \(h\) increase the constant.
+\end{proof}
+
+\subsection{Exceptional input cells}
+
+One may even miss different scales along different input paths.
+Keep the nets and root pairs above. Call level \(i\) bad for
+\(\zeta\) if \eqref{eq:slab} fails at \(t=r_{N-i}\) and the center
+of the input cell containing \(\zeta\), for some direction and offset.
+Use the dimensional child bound \(B\) from Section~3.3.
+
+\begin{corollary}\label{cor:paths}
+In Proposition~\ref{prop:cancel} replace \eqref{eq:slab} by the
+following condition for every root pair and \(0<h<h_0\).
+Outside a set of \(\mu\)-mass at most \(C_2h^\gamma\), each input
+in the root has at most
+\[
+ gN(\log S)/(8\log B)
+\]
+bad levels between \(i_0\) and \(i_1\). Then \eqref{eq:cancel} holds
+with \(h^\alpha\) replaced by \(h^\alpha+h^{\gamma/2}\), where
+\(\gamma>0\). The prefactor may also depend on \(h_0,C_2\).
+If the exceptional sets have measure zero, \(h^\alpha\) suffices.
+\end{corollary}
+
+For a common list of bad levels one can simply omit their losses
+in \eqref{eq:budget}, at a cost of at most \(gN(\log S)/8\) in
+\eqref{eq:entropy} when counting only the remaining splits.
+For paths with different lists, we use a parameter in the conditional
+averages as in \cite[\S\S7.2--7.3]{PWd}. Here the weights will be
+the conditional entropies of the output, truncated to fit the local
+contraction. For related scale selection under ball and line porosity
+see \cite[Remark 2.6]{BF} and \cite[Theorem 1.1]{PTZ}.
+
+\begin{proof}
+The exceptional inputs cost at most \(C_2^{1/2}h^{\gamma/2}\)
+in operator norm by Cauchy--Schwarz before root normalization.
+Set \(f\) to zero there, keeping the original probabilities.
+Normalize as before and form \(F,Z,P\) and the output cells using
+this \(f\). We may assume \(-\log Z<(gN/4)\log S\).
+
+Write \(t_i(x)\) for the entropy of the child probabilities in
+\(I_i(x)\). Put
+\[
+ q_*=\frac{u_*}{16n},\qquad L_*=\log(\mathrm e B/q_*),\qquad
+ v_i=\min(q_i,t_i/L_*),\qquad D_*=\frac{gN\log S}{8L_*}.
+\]
+Since \(t_i\le q_i\log(\mathrm e B/q_i)\),
+\(0\le t_i-L_*v_i\le q_*/\mathrm e\) by maximizing
+\(q\log(q_*/q)\). By \(v_i\le(\log B)/L_*\), bad levels carry total
+weight at most \(D_*\) on every surviving path.
+
+Divide the levels into successive blocks of \(k\), the last possibly
+shorter. Let \(\mathcal A\) consist of all levels in the odd blocks
+or all levels in the even blocks. Select one level uniformly and
+independently from each of these blocks to form \(\mathcal J\).
+Consecutive choices are at least \(k\) apart. With
+\(a_i(\zeta)\) the indicator of a good level, define
+\[
+ F_z(x)=\EE_{\mathcal J}\int e^{\ii\phi(x,y)}
+ \exp\left(\tfrac{\tau z}2\sum_{i\in\mathcal J} v_i(x)a_i(\zeta)\right)
+ f(\zeta,y)\dd\pi(\zeta,y).
+\]
+On \(\rpart z=1\), \(\|F_z\|_{L^2(P)}\le1\).
+Indeed for each selection multiply the average at a selected row
+by its exponential factor, constant on \(I\times J\). At a good
+cell its squared modulus is at most \(e^{\tau q_I}\), absorbed by
+\eqref{eq:loss}. At a bad cell it is one and the supremum and
+Lipschitz estimates suffice. The recurrence \eqref{eq:avg} still
+holds before each multiplication, with earlier factors inside the
+finer averages. Use the actual gaps to the previous and next selected
+rows for the input and output subdivisions, respectively, ending
+with \(k\) output levels. Both the center error and the Lipschitz
+reset only improve with larger gaps. Summing the energies as before
+gives the bound for each selection, hence for the average.
+
+Let \(V=\sum_{i\in\mathcal A}v_i\) and \(d_*=(1-e^{-\tau/2})/k\).
+On \(\rpart z=-1\) independence gives
+\[
+ |F_z(x)|\le e^{-d_*(V(x)-D_*)}.
+\]
+Indeed \(1-e^{-\tau v/2}\ge(1-e^{-\tau/2})v\) for \(0\le v\le1\).
+Each block therefore contributes at most the exponential of
+\(-d_*\) times its total good weight, and \(\int |f|\dd\pi\le1\).
+Apply the three-lines theorem by \(L^2(P)\) duality to
+\(e^{d_*(1-z)(V-D_*)/2}F_z\), bounded and analytic on the strip
+for each fixed \(h\). At zero \(F_0=F\). Jensen as in \eqref{eq:budget}
+gives \(-\log Z\ge d_*(\int V\dd P-D_*)\).
+Adding the two parity bounds yields
+\[
+ -2\log Z\ge\frac{d_*}{L_*}
+ \left(H_{i_1+1}-H_{i_0}-Tq_*/\mathrm e-2L_*D_*\right).
+\]
+By \eqref{eq:entropy} the parentheses are at least
+\((gN/8)\log S\) for large \(N\), since \(Tq_*\le gN/(8n)\).
+Now \(d_*\gtrsim\tau/k\) and \(L_*\lesssim_n\log(\mathrm e n/u_*)\).
+This gives \eqref{eq:alpha} after decreasing the dimensional constant.
+Reinsert the cutoff and sum over root pairs as before.
 \end{proof}
 
 \section{The scattering strip}\label{sec:scatter}
+
+\subsection{From chords to area}
+
+Take \(Y=\Lambda\) with the measure of \eqref{eq:ahl}.
+Condition \eqref{eq:slab} holds with
+\begin{equation}\label{eq:bp}
+ b=a/64,\qquad p=192^{-n} A^{-2}a^\delta .
+\end{equation}
+Indeed, apply Lemma~\ref{lem:spread} at radius \(t/16\). Of the two
+projections of \(v\) and the point so obtained, one is at distance
+at least \(at/32\) from \(\lambda'\). The ball of radius \(at/64\)
+about that point lies in the required set on the support.
+Use \eqref{eq:ahl} on this ball and on \(B(v,3t)\), decreasing
+\(r_*\) below \(1/4\) and using \(\delta\le n\).
+
+Write \(\sigma_n\) for area on \(S^n\). Put
+\begin{equation}\label{eq:tube}
+ R=C_1h^\rho,\qquad E=\{x:\dist(x,\Lambda)\le R\}\subset S^n,
+ \qquad \dd\nu=R^{\delta-n}\ind_E\dd\sigma_n.
+\end{equation}
+To construct \(\pi_h\), draw \(\zeta\) with law \(\mu\), then draw
+\(y\) uniformly in the ambient ball \(B(\zeta,2R)\subset S^n\).
+For small \(R\), the marginal density at each \(y\in E\) satisfies
+\[
+ \frac{\mathrm d\mu_h}{\mathrm d\sigma_n}(y)
+ =\frac{\mu(B(y,2R))}{\sigma_n(B(y,2R))}
+ \ge c_n A^{-1} R^{\delta-n},
+\]
+since \(B(y,2R)\) contains the ball of radius \(R/2\) about a nearest
+limit point. Moreover \(\mu_h(B(x,r))\le C_n A r^\delta\) for
+\(R\le r\le1\), by enclosing the possible first coordinates in a
+ball of radius \(6r\) about one of them and using total mass for
+\(6r>1\). The support of \(\mu_h\) is within \(2R\) of \(\Lambda\),
+which is coverable by \(C_n A r^{-\delta}\) balls by \eqref{eq:ahl}
+and packing. Enlarging the covering balls by \(2R\) and subdividing
+costs a bounded factor at radii \(r\ge2R\). Thus we can use
+Proposition~\ref{prop:cancel} on both sides with measure \(\mu_h\),
+\(\sigma=d_+=\delta\), and neighborhood radius \(2R\) in that
+proposition. Then \(g=(2\rho-1)\delta\) and \(u_*=\delta\).
+
+The density \(D_h=\mathrm d\nu/\mathrm d\mu_h\) is bounded by
+\(C_n A\). Passing to \(\nu\) amounts to multiplying on each side
+of the operator by \(D_h^{1/2}\) under the isometry
+\(f\mapsto D_h^{1/2}f\) into \(L^2(\mu_h)\).
+This costs only a prefactor. We have proved for \(3/4\le\rho\le1\)
+\begin{equation}\label{eq:ambient}
+ \left\|\int_E e^{\ii\Phi(x,y)/h}\chi(x,y)f(y)\dd\nu(y)
+ \right\|_{L^2(\nu)}\le C_{\chi,C_1,M} h^\alpha\|f\|_{L^2(\nu)},
+\end{equation}
+where
+\[
+ \alpha=c_n\frac{\delta\, a^{\delta+2}}
+ {A^2\log(\mathrm e n/\delta)\log(\mathrm e/a)} .
+\]
+Here \(g\ge\delta/2\). We used \eqref{eq:alpha} and \eqref{eq:bp}, decreasing \(c_n\)
+so \(0<\alpha\le1/2\). The measure on the entire neighborhood has
+entered only in this last comparison.
+
+\subsection{The frequency edge}
 
 For a smooth cutoff supported off the diagonal, the boundary operator
 of Dyatlov--Zahl \cite[Definition 1.1]{DZ} is
@@ -841,84 +1156,66 @@ of Dyatlov--Zahl \cite[Definition 1.1]{DZ} is
 \]
 On \(E\), replacing \(\nu\) by \(\sigma_n\) scales both \(L^2\) norms
 by the same amount. The integration measure contributes the single
-factor \(R^{n-\delta}\). Thus \eqref{eq:cancel} gives
-\begin{align}
+factor \(R^{n-\delta}\). Consequently
+\begin{equation}\label{eq:area}
  \|\ind_E \cB_{\chi,h}\ind_E\|_{L^2(\sigma_n)\to L^2(\sigma_n)}
- &\le C_{\chi,C_1}h^{-n/2}R^{n-\delta}h^\alpha \notag\\
- &\le C'_{\chi,C_1}
-     h^{n/2-\delta+\alpha-(1-\rho)(n-\delta)} .\label{eq:area}
-\end{align}
-The uniformity of \(\alpha\) in the cutoff is important here. In
-\eqref{eq:N} the factor \(\ell^2\) absorbed the scale of the mixed
-Hessian even for cutoffs supported very near the diagonal.
-
-\begin{proof}[Proof of the scattering assertion in Theorem~\ref{th:main}]
-Choose
-\begin{equation}\label{eq:parameters}
- 1-\rho=\min\left\{\frac18,\frac{\alpha}{2(n-\delta)}\right\},
- \quad\beta=\frac n2-\delta+\frac{\alpha}{2},
- \quad\eps_M=\min\left\{\frac12,\frac{\alpha}{4}\right\}.
+ \le C_{\chi,C_1,M}h^{n/2-\delta+\alpha-(1-\rho)(n-\delta)} .
 \end{equation}
-Then \(\rho\ge7/8\) and \eqref{eq:area} is \(O_{\chi,C_1}(h^\beta)\).
-If \(\beta>0\), this is the fractal uncertainty principle with
-exponent \(\beta\) for all fixed \(C_1,\chi\), even before allowing
-the arbitrarily small loss in its definition. By
-\cite[Theorem 3]{DZ}, there are finitely many poles in
-\[
- \ipart\lambda>-\beta+\alpha/8
-    =\delta-n/2-3\alpha/8 .
-\]
-This open half-plane contains the closed one in the theorem because
-\(\eps_M\le\alpha/4\). The case \(\delta=n/2\) is included.
 
-If \(\beta\le0\), then \(\delta-\eps_M\ge n/2+\alpha/4\).
-In \(\rpart s>n/2\), self-adjointness and nonnegativity require
-\(s(n-s)\in[0,\infty)\) at a pole. Writing \(s=u+\ii v\) shows that
-\(v(n-2u)=0\), hence \(s\) is real. The only candidates lie in
-\([n/2+\alpha/4,n]\), and meromorphy implies finiteness there.
+\begin{proof}[Scattering assertion of Theorem~\ref{th:main} and \eqref{eq:gain}]
+Set
+\begin{equation}\label{eq:parameters}
+ \beta=n/2-\delta+\alpha,\qquad 0<\eps_M<\alpha .
+\end{equation}
+If \(\beta>0\), then for each \(\xi>0\) take
+\(1-\rho=\min(1/8,\xi/(n-\delta))\).
+Equation \eqref{eq:area} is \(O(h^{\beta-\xi})\) for all fixed
+\(C_1,\chi\) with this same \(\rho\). In particular \(\beta\)
+is an uncertainty exponent in \cite[Definition 1.1]{DZ}.
+By \cite[Theorem 3]{DZ}, there are finitely many poles in
+\(\ipart\lambda>-\beta+\xi\) for each \(\xi>0\).
+For \(\xi<\alpha-\eps_M\) this includes the required closed half-plane.
+If \(\beta\le0\), then \(\delta-\eps_M>n/2\).
+In the physical half-plane, a pole requires \(s(n-s)\in[0,\infty)\).
+Writing \(s=u+\ii v\) gives \(v(n-2u)=0\), so the only candidates
+lie in the compact interval \([\delta-\eps_M,n]\).
 
-If needed one first applies the microlocal theorem on the orientation
-double cover. A finite-index subgroup has the same exponent and limit
-set. Indeed, a finite decomposition into right cosets of that subgroup
-compares orbit points at bounded distance, in both the Poincar\'e
-series and the compactification. Pullback, the lifted inverse and
-fiber averaging give the original inverse in the physical half-plane,
-hence everywhere by continuation. This operation cannot introduce
-poles.
-\end{proof}
+In fact, for each \(\psi\in C^\infty_c(M)\) and \(\xi>0\) we get
+\begin{equation}\label{eq:cutoff}
+ \|\psi R(n/2-\ii\lambda)\psi\|_{L^2\to L^2}
+ \le C_{\psi,\xi}|\lambda|^{-1-2\min(0,\ipart\lambda)+\xi}
+\end{equation}
+for \(|\rpart\lambda|\) large and
+\(\ipart\lambda\ge\delta-n/2-\eps_M\).
+For \(\ipart\lambda\ge1\), the spectral theorem gives
+\(O(|\lambda|^{-1})\) since
+\(|2\rpart\lambda\,\ipart\lambda|\gtrsim|\lambda|\)
+when \(|\rpart\lambda|\ge1\). In the remaining range
+\(\ipart\lambda\le1\), if \(\beta>0\) use \cite[Theorem 3, (1.3)]{DZ} with loss smaller
+than both \(\xi\) and \(\alpha-\eps_M\). Otherwise the imaginary part
+of \(n^2/4+\lambda^2\) has magnitude at least
+\(2(\alpha-\eps_M)|\rpart\lambda|\), so the spectral theorem suffices.
 
-\begin{proof}[Proof of \eqref{eq:gain}]
-In Lemma~\ref{lem:contract} we have \(\eta=c(n)A^{-2}a^{\delta+2}\) by the bounds for \(\theta\) and \(p_0\).
-Since \(b=c'a^2\), the choice of \(l\)
-gives \(l=O_n(1+\log(1/a))\). The least admissible stride in
-Lemma~\ref{lem:contract} therefore satisfies
-\(k\le C_n(1+\log(A/a))\), using \(\delta\le n\).
-Moreover,
-\[
- -\log(1-p_0\tau)\ge p_0\tau
-   =\frac{p_0^2\theta^2}{2048}
-   \ge c_n A^{-8}a^{4\delta+4}.
-\]
-Equations \eqref{eq:alpha} and \eqref{eq:parameters} give
-\eqref{eq:gain}, decreasing the dimensional constant to accommodate
-the cap \(1/2\). The radius \(r_*\) and the distance of the cutoff
-from the diagonal affect the starting scale. In \eqref{eq:N} the
-latter changes \(N\) by a bounded additive term for each fixed cutoff.
-Neither enters \(p_0,\theta,k\) or the exponent \(\alpha\).
-Every finite cover has the same centered limit set, so the same
-measure and directions work in \eqref{eq:ahl} and \eqref{eq:spread}.
-Section~\ref{sec:kernel} transfers the same gain to the flow. We obtain
-neither a common frequency threshold nor a bound on the number of
-exceptions over all covers.
+A finite-index subgroup has the same critical exponent and limit set.
+Indeed, writing the group as a finite union of right cosets compares
+orbit points at bounded distance, both in the Poincar\'e series and
+in the compactification. Thus the same measure and directions work
+in \eqref{eq:ahl} and \eqref{eq:spread}. If needed, apply the microlocal
+theorem on the orientation double cover. Pullback, the lifted inverse
+and fiber averaging give the original inverse in the physical half-plane,
+hence everywhere by continuation. This cannot create poles, and the
+lifted compact cutoff descends in \eqref{eq:cutoff} by the same formula.
+Taking \(\eps_M=\alpha/2\) gives \eqref{eq:gain}.
+No common frequency threshold or bound on the number of exceptions
+over the covers is needed.
 \end{proof}
 
 \section{A common orbit kernel for the two resolvents}\label{sec:kernel}
 
-We now give a scalar proof of Theorem~\ref{th:orders}, independent
-of the Jordan filtration argument in Section~\ref{sec:jordan}.
-We work on
+We give a scalar proof independent of the Jordan filtration argument
+in Section~\ref{sec:jordan}. Write
 \[
- \Omega=\{s\in\CC:\rpart s>\delta-1,\ \ipart s\ne0\}.
+ \Omega=\{s\in\CC:\rpart s>\delta-1,\ s\ne0\}.
 \]
 Choose two relatively compact coordinate patches lifting isometrically
 to \(\HH^{n+1}\). For lifted \(x,y\) put
@@ -931,9 +1228,10 @@ On the chosen patches \(r_\gamma=d(o,\gamma o)+O(1)\) uniformly.
 Consequently, a holomorphic error per long orbit bounded by
 \(C e^{-(\rpart s+1)r_\gamma}\), with \(C\) locally uniform in \(s\),
 sums normally on \(\Omega\). This is the source of the strict width-one
-condition \(\rpart s+1>\delta\). The argument gives no comparison at
-\(\rpart s=\delta-1\) or at real parameters. Only finitely many group
-elements can have short distances anywhere on the two patches.
+condition \(\rpart s+1>\delta\). We do not treat its boundary.
+The parameter zero requires a separate angular normalization.
+Only finitely many group elements can have short distances anywhere
+on the two patches.
 
 Guillarmou--Naud \cite[Proposition 2.2]{GN} compare the resolvent
 near the leading line with a Poincar\'e series using \(e^{-s r_\gamma}\).
@@ -951,21 +1249,28 @@ as local distribution kernels
  R(s)=c(s)P_s+H_s,\qquad
  c(s)=\frac{\Gamma(s)}{2\pi^{n/2}\Gamma(s+1-n/2)}
 \end{equation}
-with \(H_s\) holomorphic and \(c(s)\) regular and nonzero.
+with \(H_s\) holomorphic. Here \(c(s)\) is holomorphic with simple
+zeros precisely at the points of \(\Omega\cap\{n/2-1,n/2-2,\ldots\}\).
 \end{lemma}
 
 \begin{proof}
-We verify the normalization because the comparison of orders requires
-a nonvanishing factor. For \(U=2\cosh r\) the free kernel is
+The normalization will determine which principal parts are lost.
+For \(U=2\cosh r\) the free kernel is
 \begin{equation}\label{eq:free}
  G_s(r)=c(s)U^{-s}\,{}_2F_1\left(\frac s2,\frac{s+1}2\,;
                  s+1-\frac n2\,;\frac4{U^2}\right).
 \end{equation}
-Indeed, in the variable \(U\) the radial equation off zero is
+The factor \(1/\Gamma(s+1-n/2)\) in \(c(s)\) is understood
+inside the hypergeometric series. Thus with \(C=s+1-n/2\)
+the denominator \(\Gamma(C)(C)_j\) means \(\Gamma(C+j)\), with
+entire reciprocal even at \(C=0,-1,\ldots\).
+In the variable \(U\) the radial equation off zero is
 \[
  (U^2-4)G''+(n+1)UG'+s(n-s)G=0 .
 \]
-Substitution of \(U^{-s}\sum_{j\ge0}b_j U^{-2j}\) with \(b_0=1\)
+Write \((s)_j=s(s+1)\cdots(s+j-1)\), with \((s)_0=1\).
+For generic \(s\), substitution of \(U^{-s}\sum_{j\ge0}b_j U^{-2j}\)
+with \(b_0=1\)
 gives
 \[
  \frac{b_j}{b_{j-1}}=
@@ -975,12 +1280,14 @@ which gives the series in \eqref{eq:free}.
 
 At \(r=0\), Euler's transformation extracts
 \((1-4/U^2)^{(1-n)/2}=(\tanh r)^{1-n}\).
-The remaining hypergeometric series has excess \((n-1)/2>0\).
-It converges locally uniformly in nonreal \(s\) up to argument one,
-where Gauss summation gives its value
+The transformed series, divided by \(\Gamma(C)\), has excess
+\((n-1)/2>0\). Its coefficients are \(O(j^{-1-(n-1)/2})\)
+locally uniformly in \(s\), by the gamma ratio estimate for large
+\(j\) and the reciprocal gamma convention above. Thus convergence
+is locally uniform up to argument one, including exceptional values
+of \(C\). Gauss summation and continuation give its value there as
 \[
- \frac{\Gamma(s+1-n/2)\Gamma((n-1)/2)}
-      {\Gamma(s/2)\Gamma((s+1)/2)} .
+ \frac{\Gamma((n-1)/2)}{\Gamma(s/2)\Gamma((s+1)/2)} .
 \]
 Using the duplication formula, we obtain
 \[
@@ -1002,11 +1309,13 @@ inverse, by uniqueness for the self-adjoint Laplacian. For large \(r\),
 \[
  G_s(r)-c(s)U^{-s}=O_s(e^{-(\rpart s+2)r})
 \]
-locally uniformly for nonreal \(s\). Thus the sum of the differences
-defines \(H_s\) on \(\Omega\), including the finitely many terms near
-the spatial diagonal. Since the poles of the gamma factors can occur
-only for real \(s\), \((R(s)-H_s)/c(s)\) gives the continuation on
-both components of \(\Omega\).
+locally uniformly on \(\Omega\), by the same regularized series at
+argument zero. Thus the sum of the differences defines \(H_s\)
+including the finitely many terms near the spatial diagonal.
+Since \(\rpart s>-1\) and \(s\ne0\), \(\Gamma(s)\) is regular
+and nonzero. Hence \(c(s)\) has just the asserted zeros and
+\((R(s)-H_s)/c(s)\) gives the meromorphic continuation, also at
+those zeros. The local continuations agree on overlaps by uniqueness.
 \end{proof}
 
 \subsection{The flow kernel and angular tests}
@@ -1046,7 +1355,6 @@ A spherical harmonic of degree \(p\) in a fiber has the form
 \(A(x)[v^p]=A(x)(v,\ldots,v)\) for a symmetric trace-free covariant
 tensor \(A\). We use the product connection on the two patches and
 contract tensors with the metric, writing a colon for full contraction.
-Let \((s)_p=s(s+1)\cdots(s+p-1)\), with \((s)_0=1\).
 
 \begin{lemma}\label{lem:angular}
 For smooth compactly supported symmetric trace-free tensors \(A,B\)
@@ -1101,8 +1409,32 @@ each \(\tanh r\) by one costs \(O(e^{-2r})\). This proves
 \eqref{eq:angular}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{th:orders}]
-Take \(f(x,v)=A(x)[v^p]\), \(g(y,w)=B(y)[w^q]\).
+\subsection{Principal parts}
+
+For a meromorphic family \(T\) with finite-rank polar coefficients
+at \(s_0\), put \(u=s-s_0\) and let
+\[
+ \mathcal P(T)=\{\operatorname{pp}_{s_0} T(s)f(s):
+               f\in C_c^\infty(\mathcal X)[u]\},
+\]
+where \(\mathcal X\) is the input manifold and
+\(\operatorname{pp}\) retains the negative powers of \(u\).
+This is a finite-dimensional space of distribution-valued principal
+parts. Multiplication by \(u\), followed by discarding regular terms,
+is nilpotent, with nilpotency index \(o_T(s_0)\) (zero on the zero
+space). Only finitely many Taylor coefficients of an input matter.
+
+\begin{proposition}\label{prop:parts}
+At every \(s_0\in\Omega\), fiber integration \(\pi_*\) for
+\(\pi:SM\to M\) induces an isomorphism commuting with multiplication by \(u\),
+\[
+ \mathcal P(\cR(s-n))\ \xrightarrow{\ \pi_*\ }\ \mathcal P(P_s),\qquad
+ \mathcal P(R)=u^\kappa\mathcal P(P_s).
+\]
+Here \(\kappa\) is as in Theorem~\ref{th:orders}.
+\end{proposition}
+\begin{proof}
+First take \(f(x,v)=A(x)[v^p]\), \(g(y,w)=B(y)[w^q]\).
 By \eqref{eq:flow}--\eqref{eq:angular}, modulo a holomorphic function
 on \(\Omega\) the localized pairing equals
 \begin{equation}\label{eq:pair}
@@ -1110,28 +1442,133 @@ on \(\Omega\) the localized pairing equals
  \int (A\otimes B):\nabla_y^q\nabla_x^p P_s(x,y)\dd x\dd y .
 \end{equation}
 The initial velocity contributes \((-1)^p\), leaving \((-1)^q\).
-The identity holds first for \(\rpart s>n\), where termwise
-differentiation is justified by the bounds in the proof of
-Lemma~\ref{lem:angular}. Removing the cutoff from the differentiated
-\(U_\gamma^{-s}\) terms costs an entire function since each such
-kernel is smooth and only finitely many short terms occur. The
-remaining errors sum normally on \(\Omega\). The denominators in
-\eqref{eq:pair} do not vanish there, so meromorphic uniqueness proves
-the identity with distributional derivatives on this whole region.
+The identity holds first for \(\rpart s>n\), where the estimates in
+Lemma~\ref{lem:angular} justify differentiation. Short orbit terms of
+the differentiated kernel are smooth in space and holomorphic after
+division on \(\Omega\). The remaining errors sum normally there.
+Indeed \(\rpart s>\delta-1>-1\), and the only possible zero of a
+denominator in that half-plane is \(s=0\), which was excluded.
+Meromorphic continuation proves the identity with distributional
+derivatives. We use \(P_s(x,y)\) with input \(x\) and output \(y\),
+consistent with symmetry under interchange and inversion of \(\gamma\).
 
-Finite sums of the angular tests used here are dense in smooth
-compactly supported tests with support in a fixed larger compact set.
-In a local orthonormal frame, applying arbitrary powers of the fiber
-Laplacian after any base derivatives gives rapid decay of the spherical
-harmonic coefficients. The partial sums thus converge in every smooth
-seminorm, and a finite partition of unity gives the claim. Each
-negative Laurent coefficient is a continuous distribution kernel.
-Consequently \eqref{eq:pair} bounds the pole order of the flow by
-that of \(P_s\) for arbitrary tests. Conversely, at \(p=q=0\) the
-factor is \(2^n\), and finite sums of product tests detect any nonzero
-Laurent coefficient on a pair of patches. Taking patches wherever
-the leading coefficient is nonzero and applying Lemma~\ref{lem:scatkernel}
-proves equality of the two orders.
+Taking \(p=q=0\) gives
+\(\pi_*\cR(s-n)\pi^*=2^n P_s\) modulo a holomorphic family.
+In particular \(P_s\) has finite-rank polar coefficients and every
+element of \(\mathcal P(P_s)\) occurs as a pushforward.
+For \(q=0\) and arbitrary \(p\), integration by parts in \(x\)
+replaces \(A\) by the scalar input
+\((\nabla^p)^*A/(s)_p\) to \(2^nP_s\), where the star denotes the
+formal transpose. Thus the image lies in \(\mathcal P(P_s)\) for
+finite sums of harmonics. This extends to all inputs by closedness
+of that finite-dimensional space and continuity of each Laurent
+coefficient.
+
+For injectivity, compare \eqref{eq:pair} with the formula for \(q=0\).
+Pairing a flow principal part with \(B(y)[w^q]\) gives exactly the
+principal part of pairing its pushforward with
+\[
+ \frac{(-1)^q}{(s)_q}(\nabla^q)^*B .
+\]
+This holds first for finite harmonic inputs, then for arbitrary
+polynomial inputs by continuity. If the pushforward vanishes, all
+angular tests therefore vanish. For both density arguments, in a
+local orthonormal frame the harmonic expansion on the fiber converges
+in every smooth seminorm with fixed compact base support. This follows
+by applying arbitrary powers of the fiber Laplacian after base
+derivatives and using Sobolev embedding. A partition of unity
+suffices on each compact set. Thus the pushforward is injective.
+
+Finally Lemma~\ref{lem:scatkernel} gives the second identity since
+\(c(s)=u^\kappa\) times a holomorphic unit. Multiplication by a unit
+and its inverse on principal parts requires only finite Taylor
+polynomials.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:orders}]
+Passing from a nilpotent space to its image under \(u^\kappa\)
+decreases the index by \(\kappa\), down to a minimum of zero.
+Apply Proposition~\ref{prop:parts}. At \(s_0=n/2\) the comparison
+is in the \(s\) variable, even though \(s(n-s)\) is ramified there.
+\end{proof}
+
+\begin{remark}
+The correction can occur at the leading pole. Embed the group of a
+closed hyperbolic three-manifold in the isometry group of \(\HH^7\)
+by letting it act trivially in the normal directions. Here \(m=2\),
+\(n=6\), \(\delta=2\). At \(s=2\) the projected Laplacian has the
+simple resolvent pole of the constant functions. Lemma~\ref{lem:scatkernel}
+in boundary dimension two and the kernel lift in
+Section~\ref{sec:jordan} give a simple pole of \(P_s^{(6)}\).
+Thus the flow has a simple pole at \(z=-4\), but \(R(s)\) is regular
+at \(s=2\), in agreement with \cite[Proposition 2.3]{GN}.
+\end{remark}
+
+\begin{proposition}[The parameter zero]\label{prop:zero}
+Suppose \(0<\delta<1\), so \(0>\delta-1\). Put \(F(s)=\cR(s-n)\) and let \(\epsilon_n\) equal one
+for odd \(n\) and zero for even \(n\). Then
+\[
+ o_R(0)-\epsilon_n\le o_F(0)\le o_R(0)+2-\epsilon_n.
+\]
+The full pole order of \(F\) at zero is detected by pairings in
+which both tests have fiber degrees at most one. In fact, writing
+\(D_0=\sum_\gamma d_xd_y\log U_\gamma\), we have that \(o_F(0)\)
+is the largest pole order among the four kernels
+\begin{equation}\label{eq:zero}
+ P_s,\qquad \frac{d_xP_s}{s},\qquad \frac{d_yP_s}{s},\qquad
+ \frac{d_xd_yP_s+sD_0}{s^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The scalar pairing in \eqref{eq:scalar} continues \(P_s\) through
+zero meromorphically and gives \(o_{P}(0)\le o_F(0)\).
+In \eqref{eq:lead}, \(H_s\) is holomorphic there. Indeed the
+regularized series in \eqref{eq:free} after removal of its constant
+term vanishes at \(s=0\) by the factor \((s/2)_j\) for \(j\ge1\).
+This cancels the possible pole of \(\Gamma(s)\). The diagonal bound
+on a small circle about zero extends inside by the maximum principle
+applied to \(G_s(r)-c(s)U^{-s}\) for fixed \(r>0\), giving an integrable
+majorant. For long orbits the same argument gives a summable bound
+\(O(e^{-(2-\rho_0)r})\) on a disk of radius
+\(0<\rho_0<\min(1/2,1-\delta)\).
+Since \(s^{\epsilon_n}c(s)\) is a holomorphic unit at zero, the lower
+inequality follows and \(P_s=O(s^{\epsilon_n-o_R(0)})\)
+in distributional pairings.
+
+For input and output degrees \((0,0),(1,0),(0,1),(1,1)\), respectively,
+the kernels of the flow pairings are those of \eqref{eq:zero}
+multiplied by \(2^n\) with signs \(+,+,-,-\), modulo holomorphic
+terms. Indeed, in \eqref{eq:flow}
+we may replace the radial weight by \(2^n U^{-s}\) and the two
+velocity covectors by \(-d_x\log U,d_y\log U\), respectively.
+The long-orbit errors decay as \(O(e^{-(\rpart s+2)r})\).
+The linear terms follow by differentiation. For the mixed term use
+\[
+ d_xd_y U^{-s}
+ =s^2 U^{-s}d_x\log U\otimes d_y\log U-s U^{-s}d_xd_y\log U .
+\]
+By \eqref{eq:mixed} the series \(D_s=\sum_\gamma U_\gamma^{-s}
+d_xd_y\log U_\gamma\) converges normally for \(\rpart s>\delta-1\).
+Thus \(D_s/s\) may be replaced by \(D_0/s\) in principal parts.
+The identities start in absolute convergence and continue to zero.
+The bound on \(P_s\) gives the asserted upper bound for all four
+orders, since \(2-\epsilon_n\ge1\).
+
+For arbitrary degrees put \(p'=\min(p,1)\), \(q'=\min(q,1)\). Replace \(A,B\) by
+\[
+ \widetilde A=\frac{(s)_{p'}}{(s)_p}(\nabla^{p-p'})^*A,\qquad
+ \widetilde B=(-1)^{q-q'}\frac{(s)_{q'}}{(s)_q}(\nabla^{q-q'})^*B .
+\]
+Both are holomorphic at zero. By integration by parts the leading
+expressions in \eqref{eq:pair} for the two pairs of tests agree
+orbit by orbit. The difference of the two actual flow pairings
+per long orbit is holomorphic on the disk. On its boundary the two
+errors in Lemma~\ref{lem:angular} are \(O(e^{-(1-\rho_0)r_\gamma})\).
+Summation by the maximum
+principle shows that their principal parts agree. Taylor coefficients
+of the two transformed tests still have degrees at most one.
+Density as in Proposition~\ref{prop:parts} proves the assertion.
 \end{proof}
 
 \begin{proof}[Completion of Theorem~\ref{th:main}]
@@ -1145,38 +1582,45 @@ in number. This argument applies on each finite cover with the same
 gain and does not require a scattering pole at \(s=\delta\).
 \end{proof}
 
-\section{Degeneration of the gain}\label{sec:degenerate}
+\section{Degeneration of the gain and residues on covers}\label{sec:degenerate}
 
-We apply Guillarmou--Naud \cite[Theorem 1.2]{GN} only to the
-orientation-preserving groups constructed below, in keeping with the
-rotational parts in \(\SO(n)\) in their \S2.1. For each \(\eta>0\)
-there are infinitely many scattering poles in
+\subsection{An obstruction from Schottky groups}
+
+For an orientation-preserving convex cocompact group,
+Guillarmou--Naud \cite[Theorem 1.2]{GN} give infinitely many
+scattering poles with \(-n\delta-\eta<\rpart s<\delta\) for every
+\(\eta>0\). Their Schottky bound gives the narrower strip
 \begin{equation}\label{eq:gn}
- -n\delta-\eta<\rpart s<\delta .
+ -\delta^2-\eta<\rpart s<\delta .
 \end{equation}
-Thus on these examples any scattering gain, and hence any gain common
-to both families, is at most \((n+1)\delta\). Indeed, for a larger gain
-one could choose \(\eta\) so small that the entire strip lies in the
-claimed finite-pole region. Infinitude of poles need not descend from
-an orientation cover. To obstruct a gain for the flow alone we will
-also put the strip strictly inside \(\rpart s>\delta-1\).
+We construct oriented examples directly, since infinitely many
+poles need not descend from an orientation cover. For small \(\delta\)
+this strip can be put inside the range of Theorem~\ref{th:orders}.
 
 \begin{proof}[Completion of Theorem~\ref{th:quant}]
-Put \(d=n+1\). Take the boosts of length \(L\) from the origin along
-the \(d\) positive coordinate axes in the hyperboloid, together with
+Put \(d=n+1\). Fix \(b\ge d\) distinct unoriented axes through
+the origin, with the coordinate axes first. Let \(e_i\) be their
+unit directions, \(1\le i\le b\), and put
+\(a_0=\max_{i\ne j}|e_i\cdot e_j|<1\).
+Take the boosts of length \(L\) from the origin along
+these directions in the hyperboloid, together with
 their inverses. Denote the letters by \(g_{i,\sigma}\) for
-\(1\le i\le d,\ \sigma=\pm1\). In Klein coordinates
-\(v=x_{\rm sp}/x_0\) set
+\(1\le i\le b,\ \sigma=\pm1\). In Klein coordinates
+\(v=x_{\rm sp}/x_0\) write \(v_i=v\cdot e_i\) and set
 \[
  D_{i,\sigma}=\{v:\sigma v_i>\tanh(L/2)\}.
 \]
-For large \(L\) their closures in the closed ball are disjoint since
-\(2\tanh^2(L/2)>1\). The formula
+For large \(L\) the closures in the closed ball are disjoint since
+each shrinks to its own ideal point. On any closed half-ball of
+another axis we have \(|v_i|\le(1+a_0)/2\) for large \(L\). The formula
 \[
  \sigma v'_i=\frac{\sigma v_i+\tanh L}{1+\sigma v_i\tanh L}
 \]
-shows that \(g_{i,\sigma}\) takes the exterior of the closed opposite
-half-ball into \(D_{i,\sigma}\). A nonempty reduced word sends the
+and the inverse formula show that \(g_{i,\sigma}\) maps the exterior
+of the closed opposite half-ball \emph{onto} \(D_{i,\sigma}\), also
+on the ideal sphere. These disjoint round caps give a classical
+Schottky marking in the sense of \cite[\S2]{GLZ}.
+A nonempty reduced word sends the
 origin into the half-ball of its first letter, at distance at least
 \(L/2\). Thus the group is free, torsion-free and discrete.
 
@@ -1196,20 +1640,20 @@ complement is compact, proving convex cocompactness.
 Prepending a letter to a reduced word multiplies its time coordinate
 by \(\cosh L+\sigma v_i\sinh L\). The preceding point is the origin,
 belongs to the same half-ball, or belongs to a half-ball of a different
-axis. In the last case \(|v_i|\le\sech(L/2)\). Thus the factor is at
-least \(e^L/4\) for large \(L\). A word of length \(j\) has displacement
-between \(j(L-\log4)\) and \(jL\), using \(x_0=\cosh d(o,x)\) and the
-triangle inequality. Counting the \(2d(2d-1)^{j-1}\) reduced words gives
+axis. Thus the factor is at least \(c_0e^L\) for large \(L\), where
+\(c_0=(1-a_0)/4\). A word of length \(j\) has displacement between
+\(j(L+\log c_0)\) and \(jL\), using \(x_0=\cosh d(o,x)\) and the
+triangle inequality. Counting the \(2b(2b-1)^{j-1}\) reduced words gives
 \begin{equation}\label{eq:delta}
- 0<\frac{\log(2d-1)}{L}\le\delta_L
- \le\frac{\log(2d-1)}{L-\log4}\longrightarrow0 .
+ 0<\frac{\log(2b-1)}{L}\le\delta_L
+ \le\frac{\log(2b-1)}{L+\log c_0}\longrightarrow0 .
 \end{equation}
 
 Each cyclic boost subgroup is Zariski dense in its one-parameter
 boost group. Restrict a polynomial vanishing on the integer powers
 to that group. It becomes a Laurent polynomial in \(e^t\) with
 infinitely many roots. The Lie algebra of the Zariski closure
-therefore contains, in matrix units,
+therefore contains, for the first \(d\) axes, the matrices
 \[
  B_i=E_{0i}+E_{i0},\qquad
  [B_i,B_j]=E_{ij}-E_{ji}\quad(i\ne j).
@@ -1218,27 +1662,401 @@ They span \(\mathfrak{so}(d,1)\), so the closure contains the identity
 component of \(\SO(d,1)\). This component is Zariski dense in the
 special orthogonal group, since its complexification is connected.
 
-Given a proposed dimension-only gain \(\eps>0\) for either family,
-choose \(L\) large and then \(\eta>0\) so that \((n+1)\delta_L+\eta<\min(\eps,1)\).
-The infinitely many poles in \eqref{eq:gn} satisfy both
-\(\rpart s>\delta_L-\eps\) and \(\rpart s>\delta_L-1\).
-Meromorphy and the bounds on the real parts give a nonreal subsequence
-\(s_j\) with \(|\ipart s_j|\to\infty\). The second inequality lets us
-apply Theorem~\ref{th:orders} to this subsequence. By the first,
-the resulting flow poles satisfy \(\rpart z_j>\delta_L-n-\eps\). This proves the
-claimed failure of uniformity in each fixed dimension.
+Fix such an \(L\) with \(\delta_L+\delta_L^2<1\).
+Given any \(\eps>\delta_L+\delta_L^2\), choose \(\eta>0\) with
+\(\delta_L+\delta_L^2+\eta<\min(\eps,1)\).
+Then \eqref{eq:gn} lies in both \(\rpart s>\delta_L-\eps\) and
+\(\rpart s>\delta_L-1\). Meromorphy gives a nonreal subsequence
+of poles \(s_j\) there with \(|\ipart s_j|\to\infty\).
+By Theorem~\ref{th:orders}, \(s_j-n\) are flow poles. Thus even for
+either family separately a gain cannot exceed \(\delta_L+\delta_L^2\).
+Now let \(L\to\infty\) in \eqref{eq:delta}.
+\end{proof}
+
+\subsection{How the residue detects cycles}
+
+For non-elementary convex cocompact surfaces the relation of the first exceptional
+space to topology is explicit in \cite[Theorem 1.2(2)]{GHW}.
+For a different Betti number formula at zero on perpendicular
+one-forms over closed hyperbolic manifolds, see \cite{KW}.
+Here we use the two endpoints of each lift of a closed geodesic.
+Their difference acts on boundary functions, and the resulting
+functional can be read off from the residue in the interior.
+
+\begin{proof}[Proof of Theorem~\ref{th:resrank}]
+Suppose first that \(M\) is oriented. By Sullivan's dimension formula
+and \cite[Theorem 1.1]{PS}, the discrete torsion-free non-elementary
+group \(\Gamma\) is free. It has finite rank by cocompactness on the
+convex hull. Choose free generators \(g_1,\ldots,g_b\), so
+\(b=b_1(M)\ge2\).
+
+\paragraph{The input restriction.}
+For a divergence-free \(W\), integration by parts in \(x\) removes
+every \(d_xP_s\) term in \eqref{eq:zero}. Thus against scalar tests
+there is no pole, and against linear tests the entire principal
+part has kernel \(-2^n D_0/s\). The degree reduction in the proof
+of Proposition~\ref{prop:zero} leaves the input unchanged. The
+transformed output is holomorphic at zero, so there are no higher
+poles and the residue against any fiber harmonic is determined by
+the linear tests. By density the same order and rank bounds hold
+for arbitrary tests.
+
+In addition, \(D_0\) is closed in
+each variable in the distributional sense, by termwise closedness
+and local uniform convergence. Contraction with volume identifies
+compactly supported divergence-free fields with compactly supported
+closed \((d-1)\)-forms. Exact forms with compactly supported
+primitives pair to zero by integration by parts. Thus with both fields
+divergence-free the pairing descends in both slots to \(H_c^{d-1}(M)\simeq H_1(M)\) by
+Poincar\'e duality, with real coefficients or their complexification.
+In particular the pairing against arbitrary linear tests factors
+through \(H_1(M)\) in the input.
+
+\paragraph{Periods and boundary values.}
+Let \(g\in\Gamma\) be nontrivial, with attracting and repelling
+endpoints \(a^+,a^-\). Let \(C_g\) be the loop obtained from a path
+from \(o\) to \(go\). For a boundary point \(a\) put
+\(B_a(y)=\log(-\langle y,(1,a)\rangle_L)\) in centered coordinates.
+Then
+\begin{equation}\label{eq:periodform}
+ \int_{C_g}D_0(\,\cdot\,,y)
+ =\sum_{h\in\Gamma/\langle g\rangle}
+ d_y(B_{h a^+}-B_{h a^-}) .
+\end{equation}
+Indeed unfold in \(x\), writing the group element as \(g^k h^{-1}\).
+For fixed \(h\), integration in \(x\) telescopes the \(y\) derivatives
+of the logarithms of \(2\cosh d(hg^{-k}o,y)\). The two end terms
+limit to the indicated derivatives, by dividing each escaping
+hyperboloid vector by its time coordinate. Absolute convergence on
+the lifted path follows from \eqref{eq:mixed}.
+
+The right side extends smoothly to the ordinary set
+\(\mathcal O=S^n\setminus\Lambda\).
+Indeed \(\sum_h |ha^+-ha^-|<\infty\).
+The chord length is \(2/\cosh d(o,h\,\mathrm{axis}(g))\), by the
+angle of parallelism. Choose each representative so that a fixed
+point on the axis moves within half a translation length along the
+translated axis of its nearest point to \(o\).
+Thus \(d(o,ho)\le d(o,h\,\mathrm{axis}(g))+O_g(1)\), and
+\(\delta<1\) gives the sum. In ball coordinates the difference
+\(B_a-B_b\) is \(\log(|y-a|^2/|y-b|^2)\). On compact patches up to
+\(\mathcal O\) this difference with all derivatives is \(O(|a-b|)\)
+for \(a,b\in\Lambda\).
+
+\paragraph{Detecting the generators.}
+We show that the \(b\) one-forms in \eqref{eq:periodform} for
+\(g=g_i\) are linearly independent. For a Lipschitz function \(\psi\)
+on \(\Lambda\) put
+\[
+ T_i(\psi)=\sum_{h\in\Gamma/\langle g_i\rangle}
+   \big(\psi(ha_i^+)-\psi(ha_i^-)\big),
+\]
+using the endpoints of \(g_i\). This functional is bounded by
+a constant times \(\Lip(\psi)\) by the chord sum above.
+
+A linear relation among the forms gives a combination \(T\)
+of these functionals such that \(T(a\mapsto B_a(y))\) is constant
+in \(y\). In Klein coordinates \(v=y_{\rm sp}/y_0\) the expression
+equals \(T(a\mapsto\log(1-v\cdot a))\), since \(T(1)=0\).
+Taylor expansion about \(v=0\), convergent in Lipschitz norm on
+smaller balls, shows that \(T\) annihilates every monomial in \(a\).
+Hence it vanishes on restrictions of smooth functions. Indeed a
+smooth compactly supported extension to Euclidean space is
+approximable in \(C^1\) on the unit ball by polynomials, by first
+taking finite Fourier sums on a larger box and then Taylor
+polynomials of the exponentials.
+
+The limit points obtained from reduced words with different first
+letters lie in disjoint compact subsets of \(\Lambda\). To see this,
+join two corresponding orbit points by a geodesic in the convex
+hull. Sample it at intervals of length at most one and choose nearby
+orbit points within the fixed cocompactness radius, keeping the
+endpoints. Consecutive group elements have bounded word distance by
+properness. The tree path between the two words passes through the
+identity, so some sample lies a bounded distance from \(o\).
+Thus the endpoints cannot tend to the same ideal point, by convexity
+in the Klein ball. This proves the separation.
+
+Choose a smooth function equal to one on the limit points with
+first letter \(g_j\) and zero on those with any other first letter.
+For \(T_i\) choose reduced representatives not ending in
+\(g_i^{\pm1}\). For each nonempty representative both endpoints
+have its first letter. The identity contribution is therefore the
+only possible one and yields \(\mathbf1_{i=j}\).
+This proves independence.
+
+Choose compactly supported smooth linear tests dual to these forms
+under integration. Replace each path by \(g_i(t)y\), where \(g_i(t)\)
+is a smooth path of isometries from the identity to \(g_i\), and
+average in \(y\) against a smooth probability density near \(o\).
+At each \(t\) the map in \(y\) is locally a diffeomorphism, so the
+averaged currents are smooth and compactly supported. Their endpoint
+masses cancel on \(M\), giving divergence-free fields after division
+by volume. Since \(D_0\) is continuous, their pairing matrix with
+the chosen tests is invertible for sufficiently small averaging
+radius. Together with the upper bound this proves the rank assertion,
+and the kernel consists precisely of the fields of zero homology class.
+
+\paragraph{Descent and degree.}
+On an orientation double cover the identification of the input
+quotient with first homology is equivariant even under orientation
+reversal. Indeed the class of a field \(W\) acts on a closed one-form
+\(\xi\) by \(\int \xi(W)\,d\mathrm{vol}\) with the volume density.
+Invariant classes have invariant field representatives by averaging.
+The restricted residue is injective on their classes upstairs, and
+its values on invariant inputs are invariant, hence detected by
+invariant tests. Such fields and tests descend. On lifted tests the
+upstairs pairing is twice the downstairs one by continuation from
+the physical half-plane. Thus the claim descends by the transfer
+isomorphism between downstairs homology and the invariant part
+upstairs.
+
+The argument applies to every connected finite cover, since it has
+the same \(\delta\) and limit set. All these manifolds have finite
+CW type. A closed neighborhood of fixed positive radius about the convex hull
+has compact manifold quotient with boundary and retracts onto the
+convex core, as does the full manifold by nearest-point projection.
+In the oriented case the manifold is aspherical with free fundamental
+group, hence homotopy equivalent to a finite graph. In general
+rational homology above degree one still vanishes by transfer, and
+the Euler characteristic is negative by multiplicativity on the
+orientation cover. Thus \(1-b_1(M')=N(1-b_1(M))<0\).
+\end{proof}
+
+\subsection{Positivity with two divergence-free tests}
+
+With the same restriction also on the output, the upper bound
+still holds. To prove equality it now matters whether the one-forms
+in \eqref{eq:periodform} are independent in cohomology. We first
+return to the Schottky examples in the proof of Theorem~\ref{th:quant}.
+Their long generators make the period matrix definite, uniformly
+over finite covers.
+
+\begin{proposition}\label{prop:period}
+Fix the \(b\) axes above. For all sufficiently large \(L\), on
+every connected degree \(N\) cover \(M'\) of the resulting
+manifold the residue pairing at \(-n\) on linear fiber harmonics
+from compactly supported divergence-free fields in both slots has
+rank \(b_1(M')=1+(b-1)N\) and induces a positive definite form on
+real first homology.
+\end{proposition}
+
+\begin{proof}
+Write \(M'=\Gamma'\backslash\HH^d\) and \(g_i=g_{i,+}\).
+The restricted residue pairing has kernel \(-2^nD_0'\),
+where the prime denotes summation over \(\Gamma'\).
+
+Consider the graph with vertices \(v\in\Gamma'\backslash\Gamma\)
+and one directed edge from \(v\) to \(vg_i\) for each \(i\).
+It is connected. Its based loops, read as reduced words, identify
+its fundamental group with \(\Gamma'\), since the generators are free.
+Thus its real cycle space has dimension \(bN-N+1=b_1(M')\).
+Choose representatives \(h_v\) and realize these edges in \(M'\) by
+\[
+ E_{v,i}(t)=h_v x_i(t),\quad
+ x_i(t)=(\cosh t,\sinh t\,e_i),\qquad 0\le t\le L .
+\]
+Let \(K\) be the matrix of integrals of \(D_0'\) on ordered pairs
+of edges, evaluated on their two tangents. It is real symmetric by
+inversion in \(\Gamma'\). We claim
+\[
+ K=-2L\,\mathrm{Id}+O(1)
+\]
+in operator norm independently of the cover.
+
+For the entry \((v,i),(v',j)\) the kernel sum uses the elements in
+\(h_v^{-1}\Gamma'h_{v'}\) between the two standard paths \(x_i,x_j\).
+For fixed \(v,i,j\) these sets partition \(\Gamma\) as \(v'\) varies.
+Hence absolute row sums can be estimated in the base group.
+When \(i=j\), the identity contributes only to the diagonal and gives
+\[
+ \int_0^L\int_0^L -\sech^2(t-u)\dd t\dd u=-2\log\cosh L.
+\]
+All powers \(g_i^a\) together replace \(t-u\) by \(t-u-aL\)
+and give \(-2L\) after unfolding one interval. Thus the nonidentity
+powers cost at most \(2\log 2\) in absolute row sum.
+
+Every remaining word has a unique reduced form \(g_i^a w g_j^c\)
+with \(a,c\in\mathbb Z\), where \(w\) starts off axis \(i\) and
+ends off axis \(j\), or is empty when \(i\ne j\).
+For fixed \(w\), summing the absolute integrals over \(a,c\)
+unfolds the two intervals to \(\RR^2\).
+If \(w\) has length \(l\ge1\), the time coordinate of \(w x_j(u)\)
+is at least \((c_0 e^L)^l\cosh u\), by the multiplier estimate
+above. Indeed the first letter applied has axis different from \(j\).
+The last has axis different from \(i\), so the Klein coordinate
+along \(e_i\) has modulus at most \(1-c_0\). Thus
+\[
+ \cosh d(x_i(t),w x_j(u))\ge
+ c_0(c_0e^L)^l\cosh t\cosh u .
+\]
+For the empty middle word the same bound with \(l=0\) follows from
+\(|e_i\cdot e_j|\le a_0\). By \eqref{eq:mixed} the absolute integrand
+is at most the reciprocal of this lower bound. Use
+\(\int_\RR\sech t\dd t=\pi\) and sum over at most \(2b(2b-1)^{l-1}\)
+words of each positive length. For \(c_0e^L>2b-1\) the absolute row
+sums of \(K+2L\,\mathrm{Id}\) are at most
+\[
+ 4\log 2+\frac{(b-1)\pi^2}{c_0}
+ +\frac{2b^2\pi^2}{c_0(c_0e^L-(2b-1))}.
+\]
+This proves the claim by symmetry. In particular \(K\) is
+negative definite for large \(L\).
+
+To test on smooth fields, replace \(x_i(t)\) by \(g_i^{t/L}y\),
+where the real powers are the boosts along the same axis. Average
+the resulting edge currents in \(y\) against a single smooth
+probability density supported near the origin. At each \(t\)
+the map in \(y\) is locally a diffeomorphism, so this gives smooth
+compactly supported vector densities. Their boundaries are the
+differences of the averaged endpoint masses, the same at each
+incident vertex since \(\Gamma'h_vg_i=\Gamma'h_{vg_i}\).
+Consequently any cycle gives a divergence-free field after division
+by base volume. As the density shrinks to the origin, the matrix of
+kernel pairings on a cycle basis converges to the restriction of
+\(K\), by continuity of \(D_0'\). It is therefore invertible for
+some smooth tests on each cover. The corresponding fields have a
+positive definite residue matrix by the factor \(-2^n\), so their
+classes form a basis and give the asserted definiteness.
+\end{proof}
+
+The rank growth occurs at a single real parameter. It gives no
+lower bound on the number of distinct poles.
+
+In dimension three one can recover the whole homology pairing
+from the conformal boundary.
+
+\begin{proposition}\label{prop:three}
+Suppose \(0<\delta<1\) and \(m\le2\), in particular allowing
+every three-manifold with \(0<\delta<1\). On every connected finite
+cover, including \(M\) itself, the two-sided restriction in
+Proposition~\ref{prop:period} has rank equal to the first Betti
+number of that cover and induces a positive definite form on real
+first homology.
+\end{proposition}
+
+\begin{proof}
+It suffices to treat \(M\), since finite covers have the same
+critical exponent and limit set. Suppose first that \(M\) is
+oriented and \(n=2\). By the
+classification in \cite{Hou}, \(\Gamma\) is then classical Schottky.
+We give a direct argument that needs no choice of Schottky domains
+or classification theorem.
+
+Use the notation of \eqref{eq:periodform}.
+On the Riemann sphere let \(\eta_{a,b}\) be the meromorphic
+differential with just two simple poles, of residues \(1,-1\)
+at \(a,b\), respectively. In a finite chart containing both it is
+\(d\log((z-a)/(z-b))\). The boundary restriction of
+\eqref{eq:periodform} is \(2\rpart\omega_g\), where
+\[
+ \omega_g=\sum_{h\in\Gamma/\langle g\rangle}\eta_{ha^+,ha^-}.
+\]
+Indeed chart changes add only constants to logarithmic ratios of
+distances. The series converges absolutely locally uniformly and
+is invariant by the transformation rule for \(\eta\).
+For marked Schottky generators this is the classical construction
+of differentials of the first kind, cf.\ \cite[Lemma 2.1.4]{Sch}.
+
+We claim that the \(\ipart\omega_g\) recover evaluations of
+\emph{all} real characters \(\chi:\Gamma\to\RR\).
+Write \(\Sigma=\Gamma\backslash\mathcal O\). This surface is compact by
+convex cocompactness. Indeed each \(B_a\), \(a\in\mathcal O\), is
+proper and bounded below on the convex hull. Move a minimizer into
+a fixed compact set by the group. No resulting sequence of endpoints
+can approach \(\Lambda\), since the limiting Busemann function would
+still have a minimum on the hull but tends to \(-\infty\) on a ray
+there. On \(\Sigma\) take the closed form \(df\) induced by a smooth function on
+\(\mathcal O\) satisfying \(f(hz)=f(z)+\chi(h)\).
+Such a function exists by taking local sections of the affine line
+bundle with translation action \(\chi\) and averaging by a partition
+of unity. Then, with the complex orientation,
+\begin{equation}\label{eq:character}
+ \int_\Sigma\ipart\omega_g\wedge df=2\pi\chi(g).
+\end{equation}
+To see this, unfold the sum to
+\(\langle g\rangle\backslash\mathcal O\), replacing
+\(\omega_g\) by \(\eta_{a^+,a^-}\). Absolute integrability follows
+from the absolute convergence on finitely many relatively compact
+lifted patches covering \(\Sigma\).
+Take \(a^+=\infty,\ a^-=0,\ z=e^{t+\ii\theta}\). Then \(g\) acts by
+\((t,\theta)\mapsto(t+\ell,\theta+\alpha)\) with \(\ell>0\), and
+\(\ipart\eta_{a^+,a^-}=-d\theta\). Choose a circle \(t=T\)
+missing \(\Lambda\). On compact annuli the projections of \(\Lambda\)
+onto both \(t\) and \(\theta\) have length zero since \(\delta<1\).
+Thus almost every segment \(T\le t\le T+\ell\) at fixed \(\theta\)
+misses \(\Lambda\). Integrating \(\partial_t f\) first gives
+\[
+ \int_0^{2\pi}\big(f(T+\ell,\theta)-f(T,\theta)\big)\dd\theta
+ =2\pi\chi(g),
+\]
+since the rotation does not change the circle integral.
+
+Choose \(g_i\) for which the \(C_{g_i}\) give a basis of
+\(H_1(M;\RR)\). For \(C=\sum_i c_i C_{g_i}\) with real coefficients
+write \(\omega_C=\sum_i c_i\omega_{g_i}\).
+The corresponding sum of the Busemann differences in
+\eqref{eq:periodform}, without differentiation, defines a smooth
+function \(f_C\) on \(\HH^3\) up to \(\mathcal O\).
+Its differential is invariant, so \(f_C(hy)-f_C(y)\) is constant
+in \(y\), equal to the character
+\(\chi_C(h)=\int_{C\times C_h}D_0\). This identity persists on
+\(\mathcal O\), where \(df_C=2\rpart\omega_C\).
+Using \eqref{eq:character} with this character gives
+\begin{equation}\label{eq:periodnorm}
+ \int_{C\times C}D_0
+ =\frac1\pi\int_\Sigma\ipart\omega_C\wedge\rpart\omega_C
+ =-\frac1\pi\|\rpart\omega_C\|_{L^2(\Sigma)}^2
+\end{equation}
+for any metric in the conformal class. Equality to zero forces
+\(\omega_C=0\), so by \eqref{eq:character} applied to arbitrary
+characters, every character annihilates \(C\). Thus \(C=0\).
+Choosing paths \(g_i(t)o\) with \(g_i(t)\) joining the identity
+to \(g_i\) in the isometry group and averaging as in
+Proposition~\ref{prop:period} gives smooth tests with a positive
+definite residue matrix, since the residue kernel here is \(-4D_0\).
+The cohomological upper bound proves the restricted equality.
+
+Now let \(m\le2\) in arbitrary ambient dimension. First assume
+that the actions on the ambient and minimal subspaces both
+preserve orientation. As in Section~\ref{sec:jordan}, projection
+to \(\HH^{m+1}\) is faithful and preserves convex cocompactness
+and the exponent. Extend the projected action trivially in the
+normal direction if necessary to act on \(\HH^3\).
+Choose the paths from \(o\) to \(g_i o\) inside \(\HH^{m+1}\).
+The period matrices of \(D_0\) agree for the two actions. Indeed,
+distances between points of the minimal space and all their
+translates agree, hence so do the mixed derivatives along the paths.
+The loops represent the same group homology basis. Thus the matrix
+is negative definite. Smoothing in the ambient space as above
+gives the conclusion with residue factor \(-2^n\).
+
+In general pass to the normal cover of degree at most four given
+by the kernels of the two orientation characters. The homology
+identification upstairs is equivariant even under orientation
+reversal, since the class of a field \(W\) acts on closed one-forms
+\(\xi\) by \(\int \xi(W)\,d\mathrm{vol}\) with the volume density.
+The invariant part identifies with \(H_1(M;\RR)\) by transfer.
+Invariant classes have invariant field representatives by averaging,
+and these descend to divergence-free fields on \(M\).
+On lifted tests the upstairs pairing is the degree times the
+downstairs one, first for the resolvents in the physical half-plane
+and then for the residues by continuation. Hence the positive
+definite pairing on invariant classes gives the assertion.
 \end{proof}
 
 \section*{Scope of the computations}
 
-The companion script uses exact rational arithmetic. It tests the
-reflection on sample great spheres, the averaging identity with
-nonuniform weights, a finite tensor product model of cancellation,
-and the constants and level counts in the contraction. It also
-checks sample powers in \eqref{eq:gain}, the strip conversions including
-\(\beta=0\), the radial recurrence, and reduced boost words of length
-at most four in dimensions three through five. It tests the strip
-intersection used in Section~\ref{sec:degenerate}.
+The companion script uses exact rational arithmetic. It tests sample
+reflections, conditional averaging, a finite tensor product model,
+the contraction constants, weighted splits, level schedules and
+independent block averages for paths with different exceptional levels.
+It checks sample powers in \eqref{eq:gain}, the strip conversions
+including \(\beta=0\), the radial recurrence, the zero-parameter mixed derivative, shifts of principal
+parts, and reduced words in coordinate boosts of length at most four in dimensions
+three through five. It also checks small covering graphs, reduced word
+decompositions and the strip intersection in
+Section~\ref{sec:degenerate}.
 
 For the angular check, contraction along two complex null directions
 removes traces. In formal variables \(u,v\), the normalized kernel
@@ -1267,23 +2085,46 @@ AI assistants (Antigravity and Codex) contributed to proof exploration, verifica
 \setlength{\itemsep}{0.23em}
 \setlength{\parskip}{0pt}
 
+\bibitem{AH}
+C.~Arends and J.~Hilgert,
+Spectral correspondences for rank one locally symmetric spaces:
+the case of exceptional parameters,
+\emph{J. \'Ec. polytech. Math.} \textbf{10} (2023), 335--403.
+\doi{10.5802/jep.220}.
+
 \bibitem{BLT}
 A.~Backus, J.~Leng and Z.~Tao,
 The fractal uncertainty principle via Dolgopyat's method in higher dimensions,
 \emph{Anal. PDE} \textbf{18} (2025), no.~7, 1769--1804.
 \doi{10.2140/apde.2025.18.1769}.
 
+\bibitem{BF}
+V.~Badalucco and L.~Franchi,
+A simple proof of the fractal uncertainty principle over \(\RR^d\),
+preprint (2026), \arx{2612.35433}.
+
 \bibitem{BKS}
 S.~Baker, O.~Khalil and T.~Sahlsten,
 Fourier decay from \(L^2\)-flattening,
 \href{https://homepages.math.uic.edu/~khalil/publications/Fourier.pdf}{authors' manuscript}.
-See also \arx{2407.16699} (2024).
+See also \arx{2407.16699v3} (2024).
+
+\bibitem{BD17}
+J.~Bourgain and S.~Dyatlov,
+Fourier dimension and spectral gaps for hyperbolic surfaces,
+\emph{Geom. Funct. Anal.} \textbf{27} (2017), no.~4, 744--771.
+\doi{10.1007/s00039-017-0412-0}.
 
 \bibitem{BD}
 J.~Bourgain and S.~Dyatlov,
 Spectral gaps without the pressure condition,
 \emph{Ann. of Math.} (2) \textbf{187} (2018), no.~3, 825--867.
 \doi{10.4007/annals.2018.187.3.5}.
+
+\bibitem{CD}
+A.~Cohen and S.~Dyatlov,
+A \(1/40\) spectral gap for surfaces with \(\delta=1/2\),
+preprint (2026), \arx{2609.30261v2}.
 
 \bibitem{Cun}
 T.~Cunningham,
@@ -1308,17 +2149,34 @@ Spectral gaps, additive energy, and a fractal uncertainty principle,
 \emph{Geom. Funct. Anal.} \textbf{26} (2016), no.~4, 1011--1094.
 \doi{10.1007/s00039-016-0378-3}.
 
+\bibitem{GHW}
+C.~Guillarmou, J.~Hilgert and T.~Weich,
+Classical and quantum resonances for hyperbolic surfaces,
+\emph{Math. Ann.} \textbf{370} (2018), 1231--1275.
+\doi{10.1007/s00208-017-1576-5}.
+
 \bibitem{GN}
 C.~Guillarmou and F.~Naud,
 Wave decay on convex co-compact hyperbolic manifolds,
 \emph{Comm. Math. Phys.} \textbf{287} (2009), no.~2, 489--511.
 \doi{10.1007/s00220-008-0706-z}.
 
+\bibitem{GLZ}
+L.~Guillop\'e, K.~K.~Lin and M.~Zworski,
+The Selberg zeta function for convex co-compact Schottky groups,
+\emph{Comm. Math. Phys.} \textbf{245} (2004), 149--176.
+\doi{10.1007/s00220-003-1007-1}.
+
 \bibitem{Had}
 C.~Hadfield,
 Ruelle and quantum resonances for open hyperbolic manifolds,
 \emph{Int. Math. Res. Not. IMRN} \textbf{2020} (2020), no.~5, 1445--1480.
 \doi{10.1093/imrn/rny066}. \arx{1708.01200}.
+
+\bibitem{Hou}
+Y.~Hou, The classification of Kleinian groups of Hausdorff dimension
+at most one, \emph{Q. J. Math.} \textbf{74} (2023), no.~2, 607--625.
+\doi{10.1093/qmath/haac034}.
 
 \bibitem{JZZ}
 L.~Jin, A.~Zhang and H.~Zhang,
@@ -1329,6 +2187,16 @@ preprint (2026), \arx{2601.19663}.
 D.~Kelmer, O.~Khalil and P.~Sarkar,
 Strong spectral gap for geometrically finite hyperbolic manifolds,
 preprint (2026), \arx{2603.20552}.
+
+\bibitem{Kha}
+O.~Khalil, Polynomial Fourier decay for Patterson--Sullivan measures,
+preprint (2024), \arx{2404.09424v2}, superseded by \cite{BKS}.
+
+\bibitem{KW}
+B.~K\"uster and T.~Weich,
+Pollicott--Ruelle resonant states and Betti numbers,
+\emph{Comm. Math. Phys.} \textbf{378} (2020), no.~2, 917--941.
+\doi{10.1007/s00220-020-03793-2}.
 
 \bibitem{LNP}
 J.~Li, F.~Naud and W.~Pan,
@@ -1348,6 +2216,17 @@ F.~Naud,
 Expanding maps on Cantor sets and analytic continuation of zeta functions,
 \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{38} (2005), no.~1,
 116--153. \doi{10.1016/j.ansens.2004.11.002}.
+
+\bibitem{PS}
+P.~Pankka and J.~Souto, Free vs.\ locally free Kleinian groups,
+\emph{J. Reine Angew. Math.} \textbf{746} (2019), 149--170.
+\doi{10.1515/crelle-2016-0005}.
+
+\bibitem{PTZ}
+Y.~Peng, H.~Tang and Z.~Zheng,
+A sharp density threshold for fractal uncertainty on nonconsecutive
+porous scales, preprint (2026),
+\href{https://hexagonmath.org/2612.08029v1}{Hexagon 2612.08029v1}.
 
 \bibitem{PWe}
 Q.~Peng and P.~Wu,
@@ -1373,6 +2252,12 @@ Exponential mixing of frame flows for convex cocompact hyperbolic
 manifolds, \emph{Compos. Math.} \textbf{157} (2021), no.~12, 2585--2634.
 \doi{10.1112/S0010437X21007600}.
 
+\bibitem{Sch}
+M.~Schmies, \emph{Computational methods for Riemann surfaces and
+helicoids with handles}, doctoral dissertation, Technische Universit\"at
+Berlin, 2005.
+\href{https://webdoc.sub.gwdg.de/ebook/dissts/Berlin_TU/Schmies2005.pdf}{Thesis}.
+
 \bibitem{Sto}
 L.~Stoyanov,
 Spectra of Ruelle transfer operators for Axiom A flows,
@@ -1395,6 +2280,12 @@ The density at infinity of a discrete group of hyperbolic motions,
 Z.~Tao,
 Spectral gap for surfaces of infinite volume with negative curvature,
 preprint (2024, revised 2026), \arx{2403.19550}.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng,
+Essential spectral gaps for convex cocompact hyperbolic surfaces
+with \(2/5<\delta<4/7\), preprint (2026),
+\href{https://hexagonmath.org/2612.10012v1}{Hexagon 2612.10012v1}.
 
 \end{thebibliography}
 \end{document}
